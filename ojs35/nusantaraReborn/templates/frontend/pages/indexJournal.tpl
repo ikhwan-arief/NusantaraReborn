@@ -74,7 +74,7 @@
 	{if $nrAboutExcerpt || $nrFeatureHighlights || $nrFacts}
 		<div class="nr_band">
 			<div class="nr_wrap nr_home_intro{if !$nrFacts || !($nrAboutExcerpt || $nrFeatureHighlights)} is-single{/if}">
-				{if $nrAboutExcerpt || $nrFeatureHighlights}
+					{if $nrAboutExcerpt || $nrFeatureHighlights}
 					<section class="nr_overview" id="homepageAbout">
 						<h2 class="nr_title">{translate key="about.aboutContext"}</h2>
 						{if $nrAboutExcerpt}
@@ -101,33 +101,74 @@
 		</div>
 	{/if}
 
-	{* CURRENT ISSUE *}
-	{if $issue}
+	{* CURRENT ISSUE + EDITOR IN CHIEF + ANNOUNCEMENTS *}
+	{if $issue || $nrEditorInChiefName || $nrAnnouncements}
+		{assign var=nrShowcaseCols value=0}
+		{if $issue}{assign var=nrShowcaseCols value=$nrShowcaseCols+1}{/if}
+		{if $nrEditorInChiefName}{assign var=nrShowcaseCols value=$nrShowcaseCols+1}{/if}
+		{if $nrAnnouncements}{assign var=nrShowcaseCols value=$nrShowcaseCols+1}{/if}
 		<div class="nr_band">
 			<section class="nr_wrap nr_current" id="homepageIssue">
-				<div class="nr_section_head">
-					<h2 class="nr_title">{translate key="journal.currentIssue"}</h2>
-					<a href="{url page="issue" op="archive"}">{translate key="plugins.themes.nusantaraReborn.home.viewAllIssues"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-				</div>
-				<div class="nr_current_grid">
-					{assign var=currentIssueCover value=$issue->getLocalizedCoverImageUrl()}
-					<a class="nr_current_cover" href="{url page="issue" op="view" path=$issue->getBestIssueId()}" tabindex="-1" aria-hidden="true">
-						<img src="{if $currentIssueCover}{$currentIssueCover|escape}{else}{$nrDefaultCoverUrl|escape}{/if}" alt="" loading="lazy" decoding="async">
-					</a>
-					<div class="nr_current_body">
-						<h3><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_unsafe_html}</a></h3>
-						{if $issue->getDatePublished()}<div class="nr_current_date">{translate key="submissions.published"}: {$issue->getDatePublished()|date_format:$dateFormatLong}</div>{/if}
-						{if $issue->getLocalizedDescription()}<div class="nr_current_description">{$issue->getLocalizedDescription()|strip_unsafe_html}</div>{/if}
-						<a class="nr_btn nr_btn_dark" href="{url page="issue" op="current"}">{translate key="plugins.themes.nusantaraReborn.home.viewCurrentIssue"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-					</div>
-					{if $nrHomeArticles}
-						<div class="nr_box nr_in_issue">
-							<h3>{translate key="plugins.themes.nusantaraReborn.home.inThisIssue"}</h3>
-							<ul>
-								{foreach from=$nrHomeArticles item=nrItem}
-									<li><a href="{url page="article" op="view" path=$nrItem.article->getBestId()}"><span>{$nrItem.publication->getLocalizedTitle(null, 'html')|strip_unsafe_html}</span><span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
-								{/foreach}
-							</ul>
+				<div class="nr_current_showcase is-cols-{$nrShowcaseCols}{if $issue} has-issue{/if}">
+					{if $issue}
+						<div class="nr_current_col nr_current_issue">
+							<h2 class="nr_title">{translate key="journal.currentIssue"}</h2>
+							{assign var=currentIssueCover value=$issue->getLocalizedCoverImageUrl()}
+							<a class="nr_current_cover" href="{url page="issue" op="view" path=$issue->getBestIssueId()}" tabindex="-1" aria-hidden="true">
+								<img src="{if $currentIssueCover}{$currentIssueCover|escape}{else}{$nrDefaultCoverUrl|escape}{/if}" alt="" loading="lazy" decoding="async">
+							</a>
+							<div class="nr_current_body">
+								<h3><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_unsafe_html}</a></h3>
+								{if $issue->getDatePublished()}<div class="nr_current_date">{translate key="submissions.published"}: {$issue->getDatePublished()|date_format:$dateFormatLong}</div>{/if}
+								{if $issue->getLocalizedDescription()}<div class="nr_current_description">{$issue->getLocalizedDescription()|strip_unsafe_html}</div>{/if}
+								<a class="nr_btn nr_btn_dark" href="{url page="issue" op="current"}">{translate key="plugins.themes.nusantaraReborn.home.viewCurrentIssue"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+							</div>
+						</div>
+					{/if}
+
+					{if $nrEditorInChiefName}
+						<div class="nr_current_col nr_editor">
+							<h2 class="nr_title">{$nrEditorInChiefRole|escape}</h2>
+							<div class="nr_editor_profile">
+								{if $nrEditorInChiefPhoto}
+									<img class="nr_editor_photo" src="{$nrEditorInChiefPhoto|escape}" alt="{$nrEditorInChiefName|escape}" loading="lazy" referrerpolicy="no-referrer">
+								{else}
+									<div class="nr_editor_photo nr_editor_avatar" aria-hidden="true"><span class="fa fa-user"></span></div>
+								{/if}
+								<div class="nr_editor_text">
+									<strong>{$nrEditorInChiefName|escape}</strong>
+									{if $nrEditorInChiefAffiliation}<div>{$nrEditorInChiefAffiliation|escape}</div>{/if}
+									{if $nrEditorInChiefBio}<p>{$nrEditorInChiefBio|strip_tags|escape}</p>{/if}
+									<a class="nr_btn nr_btn_outline" href="{url page="about" op="editorialMasthead"}">{translate key="plugins.themes.nusantaraReborn.home.viewEditorialTeam"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+								</div>
+							</div>
+						</div>
+					{/if}
+
+					{if $nrAnnouncements}
+						<div class="nr_current_col nr_announcements" id="homepageAnnouncements">
+							<div class="nr_section_head">
+								<h2 class="nr_title">{translate key="announcement.announcements"}</h2>
+								<a href="{url page="announcement"}">{translate key="plugins.themes.nusantaraReborn.home.viewAllUpdates"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+							</div>
+							{foreach name=nrAnn from=$nrAnnouncements item=nrAnnouncement}
+								{if $smarty.foreach.nrAnn.first}
+									<a class="nr_box nr_feature_announcement" href="{url page="announcement" op="view" path=$nrAnnouncement.id}">
+										<span class="fa fa-bullhorn" aria-hidden="true"></span>
+										<span class="nr_feature_copy">
+											<span class="nr_feature_label">{if $nrAnnouncement.typeName}{$nrAnnouncement.typeName|escape}{else}{translate key="announcement.announcements"}{/if}</span>
+											<span class="nr_feature_title">{$nrAnnouncement.title|escape}</span>
+											{if $nrAnnouncement.date}<time class="nr_feature_date" datetime="{$nrAnnouncement.date|date_format:"Y-m-d"}">{$nrAnnouncement.date|date_format:$dateFormatShort}</time>{/if}
+											{if $nrAnnouncement.summary}<span class="nr_feature_summary">{$nrAnnouncement.summary|escape}</span>{/if}
+										</span>
+										<span class="nr_round_arrow fa fa-arrow-right" aria-hidden="true"></span>
+									</a>
+									{if !$smarty.foreach.nrAnn.last}<ul class="nr_ann_list">{/if}
+								{else}
+									<li><a href="{url page="announcement" op="view" path=$nrAnnouncement.id}"><span class="fa fa-bullhorn" aria-hidden="true"></span><span class="nr_ann_title">{$nrAnnouncement.title|escape}</span>{if $nrAnnouncement.date}<time datetime="{$nrAnnouncement.date|date_format:"Y-m-d"}">{$nrAnnouncement.date|date_format:$dateFormatShort}</time>{/if}<span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
+									{if $smarty.foreach.nrAnn.last}</ul>{/if}
+								{/if}
+							{/foreach}
 						</div>
 					{/if}
 				</div>
@@ -143,65 +184,16 @@
 					<h2 class="nr_title">{translate key="plugins.themes.nusantaraReborn.home.latestArticles"}</h2>
 					<a href="{url page="issue" op="current"}">{translate key="plugins.themes.nusantaraReborn.home.viewAllArticles"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
 				</div>
-				<ul class="nr_cards">
+				<ul class="nr_cards nr_cards--cols-{$nrLatestArticlesCount|default:3}">
 					{foreach from=$nrHomeArticles item=nrItem}
 						{include file="frontend/objects/nr_article_card.tpl" nrItem=$nrItem nrCardIssue=$issue nrCardFull=true}
 					{/foreach}
 				</ul>
+				<p class="nr_corr_legend nr_corr_legend--cards">
+					<span class="nr_corr_badge" aria-hidden="true">*</span>
+					<span>{translate key="plugins.themes.nusantaraReborn.issue.correspondingLegend"}</span>
+				</p>
 			</section>
-		</div>
-	{/if}
-
-	{* ANNOUNCEMENTS + EDITOR IN CHIEF *}
-	{if $nrAnnouncements || $nrEditorInChiefName}
-		<div class="nr_band">
-			<div class="nr_wrap nr_home_bottom{if !$nrAnnouncements || !$nrEditorInChiefName} is-single{/if}">
-				{if $nrAnnouncements}
-					<section class="nr_announcements" id="homepageAnnouncements">
-						<div class="nr_section_head">
-							<h2 class="nr_title">{translate key="announcement.announcements"}</h2>
-							<a href="{url page="announcement"}">{translate key="plugins.themes.nusantaraReborn.home.viewAllUpdates"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-						</div>
-						{foreach name=nrAnn from=$nrAnnouncements item=nrAnnouncement}
-							{if $smarty.foreach.nrAnn.first}
-								<a class="nr_box nr_feature_announcement" href="{url page="announcement" op="view" path=$nrAnnouncement.id}">
-									<span class="fa fa-bullhorn" aria-hidden="true"></span>
-									<span class="nr_feature_copy">
-										<span class="nr_feature_label">{if $nrAnnouncement.typeName}{$nrAnnouncement.typeName|escape}{else}{translate key="announcement.announcements"}{/if}</span>
-										<span class="nr_feature_title">{$nrAnnouncement.title|escape}</span>
-										{if $nrAnnouncement.date}<time class="nr_feature_date" datetime="{$nrAnnouncement.date|date_format:"Y-m-d"}">{$nrAnnouncement.date|date_format:$dateFormatShort}</time>{/if}
-										{if $nrAnnouncement.summary}<span class="nr_feature_summary">{$nrAnnouncement.summary|escape}</span>{/if}
-									</span>
-									<span class="nr_round_arrow fa fa-arrow-right" aria-hidden="true"></span>
-								</a>
-								{if !$smarty.foreach.nrAnn.last}<ul class="nr_ann_list">{/if}
-							{else}
-								<li><a href="{url page="announcement" op="view" path=$nrAnnouncement.id}"><span class="fa fa-bullhorn" aria-hidden="true"></span><span class="nr_ann_title">{$nrAnnouncement.title|escape}</span>{if $nrAnnouncement.date}<time datetime="{$nrAnnouncement.date|date_format:"Y-m-d"}">{$nrAnnouncement.date|date_format:$dateFormatShort}</time>{/if}<span class="fa fa-angle-right" aria-hidden="true"></span></a></li>
-								{if $smarty.foreach.nrAnn.last}</ul>{/if}
-							{/if}
-						{/foreach}
-					</section>
-				{/if}
-
-				{if $nrEditorInChiefName}
-					<section class="nr_editor">
-						<h2 class="nr_title">{$nrEditorInChiefRole|escape}</h2>
-						<div class="nr_editor_profile">
-							{if $nrEditorInChiefPhoto}
-								<img class="nr_editor_photo" src="{$nrEditorInChiefPhoto|escape}" alt="{$nrEditorInChiefName|escape}" loading="lazy" referrerpolicy="no-referrer">
-							{else}
-								<div class="nr_editor_photo nr_editor_avatar" aria-hidden="true"><span class="fa fa-user"></span></div>
-							{/if}
-							<div class="nr_editor_text">
-								<strong>{$nrEditorInChiefName|escape}</strong>
-								{if $nrEditorInChiefAffiliation}<div>{$nrEditorInChiefAffiliation|escape}</div>{/if}
-								{if $nrEditorInChiefBio}<p>{$nrEditorInChiefBio|strip_tags|escape}</p>{/if}
-								<a class="nr_btn nr_btn_outline" href="{url page="about" op="editorialTeam"}">{translate key="plugins.themes.nusantaraReborn.home.viewEditorialTeam"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
-							</div>
-						</div>
-					</section>
-				{/if}
-			</div>
 		</div>
 	{/if}
 

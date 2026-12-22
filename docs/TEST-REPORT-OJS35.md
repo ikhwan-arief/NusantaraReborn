@@ -88,3 +88,15 @@ Penghapusan variabel, aturan CSS, dan string yang tidak terpakai; tidak ada peru
 |---|---|---|
 | Halaman publik sebelum/sesudah (2.0.2.0 → 2.0.3.0) | Lulus | 10 halaman × desktop/ponsel: HTTP 200, tanpa error konsol; HTML identik (kecuali token CSRF dan ID acak slider); screenshot identik kecuali selisih anti-aliasing |
 | Form pengaturan theme | Lulus | Isian *Subject area* tidak lagi tampil; form tersimpan normal tanpa error |
+
+## Pembaruan 2.0.4.0 — 23 Desember 2026 (beranda, halaman Issue 2 kolom, peta negara penulis, multi-galley, masthead)
+
+Pembaruan fitur dan tata letak OJS 3.5: baris 3 kolom di beranda, opsi 3–5 kartu *Latest Articles* tanpa bendera per penulis, dukungan semua format galley utama & penanda penulis korespondensi (`*`), halaman *Issue* 2 kolom dengan statistik terbitan + peta dunia SVG offline sebaran negara penulis + statistik per artikel dalam satu query batch, serta lencana profil eksternal/bendera di Masthead.
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build & kontras WCAG AA (`scripts/build.sh 35`) | Lulus | 5 preset × 19 pasangan kontras lulus semua; paket `nusantaraReborn-2.0.4.0.tar.gz` terbangun bersih tanpa berkas tersembunyi |
+| Sintaks PHP 8.2/8.3 & audit kelas CSS / locale | Lulus | `php -l` bersih; 0 aturan CSS `nr_*` yatim; kunci locale `id` dan `en` 100% sinkron |
+| Beranda (3 kolom showcase + 4/5 kartu Latest Articles) | Lulus | *Current Issue*, *Editor-in-Chief*, dan *Announcements* sejajar proporsional; kartu *Latest Articles* menampilkan penanda penulis korespondensi (`*`) tanpa bendera negara |
+| Halaman Issue 2 kolom, statistik batch, dan peta negara | Lulus | Daftar artikel di kiri (afiliasi bernomor + bendera + multi-galley + *Views/Downloads*); sampul proporsional, *Issue Statistics*, dan peta dunia SVG offline + rincian bendera di kanan; seluruh opsi Show/Hide di backend berfungsi |
+| Masthead, halaman kebijakan (`HTMLPurifier`), Arsip, Artikel, Pencarian | Lulus | Semua rute HTTP 200; 0 error/warning PHP dari theme |

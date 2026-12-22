@@ -142,9 +142,6 @@ msgstr "Editor-in-Chief"
 msgid "plugins.themes.nusantaraReborn.home.frequency"
 msgstr "Publication Frequency"
 
-msgid "plugins.themes.nusantaraReborn.home.inThisIssue"
-msgstr "In this issue"
-
 msgid "plugins.themes.nusantaraReborn.home.indexing"
 msgstr "Indexing"
 
@@ -172,9 +169,6 @@ msgstr "Submit Manuscript"
 msgid "plugins.themes.nusantaraReborn.home.viewAllArticles"
 msgstr "View All Articles"
 
-msgid "plugins.themes.nusantaraReborn.home.viewAllIssues"
-msgstr "View All Issues"
-
 msgid "plugins.themes.nusantaraReborn.home.viewAllUpdates"
 msgstr "View All Announcements"
 
@@ -183,6 +177,33 @@ msgstr "View Current Issue"
 
 msgid "plugins.themes.nusantaraReborn.home.viewEditorialTeam"
 msgstr "View Editorial Team"
+
+msgid "plugins.themes.nusantaraReborn.issue.articlesPublished"
+msgstr "Articles"
+
+msgid "plugins.themes.nusantaraReborn.issue.authorCountries"
+msgstr "Author Countries"
+
+msgid "plugins.themes.nusantaraReborn.issue.correspondingLegend"
+msgstr "Corresponding author"
+
+msgid "plugins.themes.nusantaraReborn.issue.manyAuthors"
+msgstr "{$num} authors"
+
+msgid "plugins.themes.nusantaraReborn.issue.oneAuthor"
+msgstr "1 author"
+
+msgid "plugins.themes.nusantaraReborn.issue.statistics"
+msgstr "Issue Statistics"
+
+msgid "plugins.themes.nusantaraReborn.issue.totalAuthors"
+msgstr "Authors"
+
+msgid "plugins.themes.nusantaraReborn.issue.totalDownloads"
+msgstr "Downloads"
+
+msgid "plugins.themes.nusantaraReborn.issue.totalViews"
+msgstr "Views"
 
 msgid "plugins.themes.nusantaraReborn.name"
 msgstr "NusantaraReborn"
@@ -325,6 +346,21 @@ msgstr "If empty, the submission languages enabled in OJS are used."
 msgid "plugins.themes.nusantaraReborn.option.languageLabel.label"
 msgstr "Journal languages"
 
+msgid "plugins.themes.nusantaraReborn.option.latestArticlesCount.3"
+msgstr "3 articles"
+
+msgid "plugins.themes.nusantaraReborn.option.latestArticlesCount.4"
+msgstr "4 articles"
+
+msgid "plugins.themes.nusantaraReborn.option.latestArticlesCount.5"
+msgstr "5 articles"
+
+msgid "plugins.themes.nusantaraReborn.option.latestArticlesCount.description"
+msgstr "Number of article cards shown in the Latest Articles row on the homepage (maximum 5)."
+
+msgid "plugins.themes.nusantaraReborn.option.latestArticlesCount.label"
+msgstr "Latest articles on homepage"
+
 msgid "plugins.themes.nusantaraReborn.option.nusantaraOrnaments.description"
 msgstr "Subtle decorative accents on the hero, header line and footer. Reading areas (abstract, article, references, tables, forms) always stay plain."
 
@@ -375,6 +411,30 @@ msgstr "Shows the received, revised and accepted dates on published articles. On
 
 msgid "plugins.themes.nusantaraReborn.option.showEditorialDates.label"
 msgstr "Editorial dates on article pages"
+
+msgid "plugins.themes.nusantaraReborn.option.showEditorialHistory.description"
+msgstr "Shows the Editorial History link on the Editorial Masthead page. When hidden, the link is omitted and direct requests to Editorial History redirect to the Masthead."
+
+msgid "plugins.themes.nusantaraReborn.option.showEditorialHistory.label"
+msgstr "Editorial History link and page"
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueArticleStats.description"
+msgstr "Shows total abstract views and file downloads directly on each article in the issue table of contents."
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueArticleStats.label"
+msgstr "Article statistics (Views & Downloads) on issue pages"
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueAuthorAffiliations.description"
+msgstr "Shows each author's institutional affiliation and country flag under the author names in the issue table of contents."
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueAuthorAffiliations.label"
+msgstr "Author affiliations and country flags on issue pages"
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueSidebarStatsMap.description"
+msgstr "Shows the Issue Statistics summary box and the Author Countries choropleth world map with flag statistics below the issue cover in the right sidebar."
+
+msgid "plugins.themes.nusantaraReborn.option.showIssueSidebarStatsMap.label"
+msgstr "Issue statistics and author country map on issue pages"
 
 msgid "plugins.themes.nusantaraReborn.option.socialInstagram.label"
 msgstr "Follow us: Instagram URL"

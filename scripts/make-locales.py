@@ -100,10 +100,33 @@ S = {
     "option.editorInChiefPhoto.label": ("URL foto Editor-in-Chief", "Editor-in-Chief photo URL"),
     "option.editorInChiefPhoto.description": ("Alamat foto yang diawali https:// (alamat http:// diabaikan). Kosongkan untuk menampilkan ikon.", "A photo address starting with https:// (http:// is ignored). Leave empty to show an icon."),
     "option.editorInChiefBio.label": ("Biografi singkat Editor-in-Chief", "Short Editor-in-Chief biography"),
+    "option.latestArticlesCount.label": ("Jumlah artikel terbaru di beranda", "Latest articles on homepage"),
+    "option.latestArticlesCount.description": (
+        "Jumlah kartu artikel yang ditampilkan pada baris Artikel Terbaru di beranda (maksimal 5).",
+        "Number of article cards shown in the Latest Articles row on the homepage (maximum 5)."),
+    "option.latestArticlesCount.3": ("3 artikel", "3 articles"),
+    "option.latestArticlesCount.4": ("4 artikel", "4 articles"),
+    "option.latestArticlesCount.5": ("5 artikel", "5 articles"),
     "option.showCorrespondingEmail.label": ("Email penulis korespondensi di halaman artikel", "Corresponding author email on article pages"),
     "option.showCorrespondingEmail.description": ("Bawaan: disembunyikan. Tampilkan hanya bila penulis telah menyetujui publikasi alamat email.", "Default: hidden. Show only when authors agreed to publish their email address."),
     "option.showEditorialDates.label": ("Tanggal editorial di halaman artikel", "Editorial dates on article pages"),
     "option.showEditorialDates.description": ("Menampilkan tanggal dikirim, direvisi, dan diterima pada artikel terbit. Hanya tanggal yang dipublikasikan; identitas editor dan penelaah tidak pernah ditampilkan.", "Shows the received, revised and accepted dates on published articles. Only dates are published; editor and reviewer identities are never shown."),
+    "option.showIssueAuthorAffiliations.label": ("Afiliasi penulis dan bendera negara di halaman terbitan", "Author affiliations and country flags on issue pages"),
+    "option.showIssueAuthorAffiliations.description": (
+        "Menampilkan nama afiliasi institusi penulis beserta bendera negaranya di bawah nama penulis pada daftar isi halaman terbitan (issue).",
+        "Shows each author's institutional affiliation and country flag under the author names in the issue table of contents."),
+    "option.showIssueArticleStats.label": ("Statistik artikel (Views & Downloads) di halaman terbitan", "Article statistics (Views & Downloads) on issue pages"),
+    "option.showIssueArticleStats.description": (
+        "Menampilkan jumlah dilihat (Views) dan unduhan (Downloads) langsung pada setiap kartu artikel di halaman daftar isi terbitan (issue).",
+        "Shows total abstract views and file downloads directly on each article in the issue table of contents."),
+    "option.showIssueSidebarStatsMap.label": ("Statistik terbitan dan peta negara penulis di halaman terbitan", "Issue statistics and author country map on issue pages"),
+    "option.showIssueSidebarStatsMap.description": (
+        "Menampilkan kotak ringkasan Statistik Terbitan serta Peta Dunia Sebaran Negara Penulis lengkap dengan bendera dan angka statistik di bawah sampul pada kolom kanan halaman terbitan.",
+        "Shows the Issue Statistics summary box and the Author Countries choropleth world map with flag statistics below the issue cover in the right sidebar."),
+    "option.showEditorialHistory.label": ("Tautan dan halaman Riwayat Editorial (Editorial History)", "Editorial History link and page"),
+    "option.showEditorialHistory.description": (
+        "Menampilkan tautan Riwayat Editorial di halaman Dewan Redaksi (Masthead). Jika disembunyikan, tautan dihapus dan halaman Riwayat Editorial dialihkan ke Dewan Redaksi.",
+        "Shows the Editorial History link on the Editorial Masthead page. When hidden, the link is omitted and direct requests to Editorial History redirect to the Masthead."),
     "option.show": ("Tampilkan", "Show"),
     "option.hide": ("Sembunyikan", "Hide"),
     "option.socialWebsite.label": ("Ikuti kami: URL situs web", "Follow us: website URL"),
@@ -148,6 +171,17 @@ S = {
     "archive.oneArticle": ("1 artikel", "1 article"),
     "archive.manyArticles": ("{$count} artikel", "{$count} articles"),
     "archive.viewIssue": ("Lihat Terbitan", "View Issue"),
+
+    # Issue TOC & sidebar
+    "issue.statistics": ("Statistik Terbitan", "Issue Statistics"),
+    "issue.articlesPublished": ("Artikel", "Articles"),
+    "issue.totalAuthors": ("Penulis", "Authors"),
+    "issue.totalViews": ("Dilihat", "Views"),
+    "issue.totalDownloads": ("Unduhan", "Downloads"),
+    "issue.authorCountries": ("Negara Asal Penulis", "Author Countries"),
+    "issue.oneAuthor": ("1 penulis", "1 author"),
+    "issue.manyAuthors": ("{$count} penulis", "{$count} authors"),
+    "issue.correspondingLegend": ("Penulis korespondensi (Corresponding author)", "Corresponding author"),
 
     # Article
     "article.received": ("Dikirim", "Received"),
@@ -199,10 +233,23 @@ TARGETS = {"33": (("id_ID", 0), ("en_US", 1)), "34": (("id", 0), ("en", 1)), "35
 
 # Strings a track never uses: OJS 3.4/3.5 leave the copy-citation button to the CSL plugin, and
 # OJS 3.5 renders the Editorial Team from its native masthead (no subject area or office box).
+NEW_35_ONLY = {
+    "option.latestArticlesCount.label", "option.latestArticlesCount.description",
+    "option.latestArticlesCount.3", "option.latestArticlesCount.4", "option.latestArticlesCount.5",
+    "option.showIssueAuthorAffiliations.label", "option.showIssueAuthorAffiliations.description",
+    "option.showIssueArticleStats.label", "option.showIssueArticleStats.description",
+    "option.showIssueSidebarStatsMap.label", "option.showIssueSidebarStatsMap.description",
+    "option.showEditorialHistory.label", "option.showEditorialHistory.description",
+    "issue.statistics", "issue.articlesPublished", "issue.totalAuthors", "issue.totalViews",
+    "issue.totalDownloads", "issue.authorCountries", "issue.oneAuthor", "issue.manyAuthors",
+    "issue.correspondingLegend",
+}
 SKIP = {
-    "34": {"article.copyCitation"},
+    "33": NEW_35_ONLY,
+    "34": {"article.copyCitation"} | NEW_35_ONLY,
     "35": {"article.copyCitation", "editorial.office", "editorial.publishedBy", "editorial.subjectArea",
-           "editorial.openAccessText", "option.subjectAreaLabel.label", "option.subjectAreaLabel.description"},
+           "editorial.openAccessText", "option.subjectAreaLabel.label", "option.subjectAreaLabel.description",
+           "home.inThisIssue", "home.viewAllIssues"},
 }
 
 

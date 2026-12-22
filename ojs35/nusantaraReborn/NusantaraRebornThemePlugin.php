@@ -24,6 +24,7 @@ use PKP\decision\Decision;
 use PKP\facades\Locale;
 use PKP\plugins\Hook;
 use PKP\plugins\ThemePlugin;
+use PKP\statistics\PKPStatisticsHelper;
 use PKP\submission\PKPSubmission;
 use Throwable;
 
@@ -170,6 +171,18 @@ class NusantaraRebornThemePlugin extends ThemePlugin
             'isMultilingual' => true,
         ]);
 
+        $this->addOption('latestArticlesCount', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.nusantaraReborn.option.latestArticlesCount.label'),
+            'description' => __('plugins.themes.nusantaraReborn.option.latestArticlesCount.description'),
+            'options' => [
+                ['value' => '3', 'label' => __('plugins.themes.nusantaraReborn.option.latestArticlesCount.3')],
+                ['value' => '4', 'label' => __('plugins.themes.nusantaraReborn.option.latestArticlesCount.4')],
+                ['value' => '5', 'label' => __('plugins.themes.nusantaraReborn.option.latestArticlesCount.5')],
+            ],
+            'default' => '3',
+        ]);
+
         $this->addOption('showCorrespondingEmail', 'FieldOptions', [
             'type' => 'radio',
             'label' => __('plugins.themes.nusantaraReborn.option.showCorrespondingEmail.label'),
@@ -192,6 +205,50 @@ class NusantaraRebornThemePlugin extends ThemePlugin
             'default' => 'show',
         ]);
 
+        $this->addOption('showIssueAuthorAffiliations', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.nusantaraReborn.option.showIssueAuthorAffiliations.label'),
+            'description' => __('plugins.themes.nusantaraReborn.option.showIssueAuthorAffiliations.description'),
+            'options' => [
+                ['value' => 'show', 'label' => __('plugins.themes.nusantaraReborn.option.show')],
+                ['value' => 'hide', 'label' => __('plugins.themes.nusantaraReborn.option.hide')],
+            ],
+            'default' => 'show',
+        ]);
+
+        $this->addOption('showIssueArticleStats', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.nusantaraReborn.option.showIssueArticleStats.label'),
+            'description' => __('plugins.themes.nusantaraReborn.option.showIssueArticleStats.description'),
+            'options' => [
+                ['value' => 'show', 'label' => __('plugins.themes.nusantaraReborn.option.show')],
+                ['value' => 'hide', 'label' => __('plugins.themes.nusantaraReborn.option.hide')],
+            ],
+            'default' => 'show',
+        ]);
+
+        $this->addOption('showIssueSidebarStatsMap', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.nusantaraReborn.option.showIssueSidebarStatsMap.label'),
+            'description' => __('plugins.themes.nusantaraReborn.option.showIssueSidebarStatsMap.description'),
+            'options' => [
+                ['value' => 'show', 'label' => __('plugins.themes.nusantaraReborn.option.show')],
+                ['value' => 'hide', 'label' => __('plugins.themes.nusantaraReborn.option.hide')],
+            ],
+            'default' => 'show',
+        ]);
+
+        $this->addOption('showEditorialHistory', 'FieldOptions', [
+            'type' => 'radio',
+            'label' => __('plugins.themes.nusantaraReborn.option.showEditorialHistory.label'),
+            'description' => __('plugins.themes.nusantaraReborn.option.showEditorialHistory.description'),
+            'options' => [
+                ['value' => 'show', 'label' => __('plugins.themes.nusantaraReborn.option.show')],
+                ['value' => 'hide', 'label' => __('plugins.themes.nusantaraReborn.option.hide')],
+            ],
+            'default' => 'show',
+        ]);
+
         foreach (['socialWebsite', 'socialInstagram', 'socialYoutube', 'socialLinkedin', 'socialX', 'termsUrl'] as $name) {
             $this->addOption($name, 'FieldText', [
                 'label' => __('plugins.themes.nusantaraReborn.option.' . $name . '.label'),
@@ -199,8 +256,9 @@ class NusantaraRebornThemePlugin extends ThemePlugin
         }
 
         // Styles: base design system, preset tokens, then the selected font mode.
-        $this->addStyle('nusantaraReborn', 'styles/nusantara.css');
-        $this->addStyle('nusantaraRebornPresets', 'styles/presets.css');
+        // Append filemtime query string so browsers immediately fetch updated theme assets.
+        $this->addStyle('nusantaraReborn', $this->assetPathWithVersion('styles/nusantara.css'));
+        $this->addStyle('nusantaraRebornPresets', $this->assetPathWithVersion('styles/presets.css'));
         $preset = $this->presetId();
         $this->addStyle('nusantaraRebornFontStack', $this->fontStackCss($preset), ['inline' => true]);
         if ($this->fontSource() === 'google') {
@@ -208,7 +266,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
         }
 
         // Progressive enhancement only; the parent Default Theme script still drives navigation.
-        $this->addScript('nusantaraReborn', 'js/nusantara.js');
+        $this->addScript('nusantaraReborn', $this->assetPathWithVersion('js/nusantara.js'));
 
         Hook::add('TemplateManager::display', [$this, 'assignTemplateVariables']);
         Hook::add('TemplateManager::display', [$this, 'assignPageData']);
@@ -228,7 +286,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
         if ($count === 0) {
             $html .= '<p style="margin:8px 0 0;color:#B42318;"><strong>' . __('plugins.themes.nusantaraReborn.option.guide.navEmpty') . '</strong></p>';
         } elseif ($count !== null) {
-            $html .= '<p style="margin:8px 0 0;color:#067647;">' . __('plugins.themes.nusantaraReborn.option.guide.navStatus', ['count' => $count]) . '</p>';
+            $html .= '<p style="margin:8px 0 0;color:#067647;">' . __('plugins.themes.nusantaraReborn.option.guide.navStatus', ['num' => $count]) . '</p>';
         }
         return $html . '</div>';
     }
@@ -376,7 +434,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
                 'nrAboutExcerpt' => $this->cleanText($context->getLocalizedData('description') ?: $context->getLocalizedData('summary'), 560),
                 'nrFeatureHighlights' => $this->featureHighlights($locale),
                 'nrPublisherLine' => $publisherLine,
-                'nrPublisherUrl' => $this->publisherUrl($context),
+                'nrPublisherUrl' => $this->publisherUrl(),
                 'nrPublicationFrequencyLabel' => $this->localizedOption('publicationFrequencyLabel', $locale),
                 'nrPeerReviewLabel' => $this->localizedOption('peerReviewLabel', $locale),
                 'nrApcLabel' => $this->apcLabel($context, $locale),
@@ -386,7 +444,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
                 'nrEditorInChiefName' => trim((string) $this->getOption('editorInChiefName')),
                 'nrEditorInChiefRole' => $this->localizedOption('editorInChiefRole', $locale) ?: __('plugins.themes.nusantaraReborn.home.editorInChief'),
                 'nrEditorInChiefAffiliation' => $this->localizedOption('editorInChiefAffiliation', $locale),
-                'nrEditorInChiefPhoto' => $this->safeUrl($this->getOption('editorInChiefPhoto'), ['https']),
+                'nrEditorInChiefPhoto' => $this->editorInChiefPhotoUrl($request),
                 'nrEditorInChiefBio' => $this->localizedOption('editorInChiefBio', $locale),
             ];
         }
@@ -416,10 +474,11 @@ class NusantaraRebornThemePlugin extends ThemePlugin
 
         switch ($template) {
             case 'frontend/pages/indexJournal.tpl':
+                $latestLimit = $this->latestArticlesCount();
                 $items = [];
                 foreach ((array) $templateMgr->getTemplateVars('publishedSubmissions') as $section) {
                     foreach ((array) ($section['articles'] ?? []) as $article) {
-                        if (count($items) >= 3) {
+                        if (count($items) >= $latestLimit) {
                             break 2;
                         }
                         // The issue TOC may include scheduled items for editors; cards show published ones only.
@@ -431,6 +490,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
                 }
                 $templateMgr->assign([
                     'nrHomeArticles' => $items,
+                    'nrLatestArticlesCount' => $latestLimit,
                     'nrAnnouncements' => $this->homepageAnnouncements($templateMgr, $context),
                 ]);
                 break;
@@ -450,6 +510,13 @@ class NusantaraRebornThemePlugin extends ThemePlugin
                 }
                 break;
 
+            case 'frontend/pages/issue.tpl':
+                $templateMgr->assign($this->buildIssueTocData(
+                    (array) $templateMgr->getTemplateVars('publishedSubmissions'),
+                    (int) $context->getId()
+                ));
+                break;
+
             case 'frontend/pages/issueArchive.tpl':
                 $issues = $templateMgr->getTemplateVars('issues');
                 if ($issues) {
@@ -459,6 +526,20 @@ class NusantaraRebornThemePlugin extends ThemePlugin
 
             case 'frontend/pages/navigationMenuItemViewContent.tpl':
                 $templateMgr->assign('nrPageContent', $this->richHtml((string) $templateMgr->getTemplateVars('content')));
+                break;
+
+            case 'frontend/pages/editorialMasthead.tpl':
+                $templateMgr->assign([
+                    'nrMastheadExtras' => $this->buildMastheadExtras($templateMgr),
+                    'nrShowEditorialHistory' => $this->getOption('showEditorialHistory') !== 'hide',
+                ]);
+                break;
+
+            case 'frontend/pages/editorialHistory.tpl':
+                if ($this->getOption('showEditorialHistory') === 'hide') {
+                    Application::get()->getRequest()->redirect(null, 'about', 'editorialMasthead');
+                    exit();
+                }
                 break;
         }
         return false;
@@ -502,7 +583,8 @@ class NusantaraRebornThemePlugin extends ThemePlugin
     }
 
     /**
-     * Data for one article card: authors with affiliation numbers and flags, PDF galley, DOI, image.
+     * Data for one article card: authors with affiliation numbers, flags and corresponding-author
+     * marker, all available primary galleys (PDF, HTML, EPUB, XML, remote, etc.), DOI and image.
      */
     protected function articleCard($article, $sectionTitle, $issue)
     {
@@ -514,15 +596,90 @@ class NusantaraRebornThemePlugin extends ThemePlugin
         } elseif ($issue && $issue->getLocalizedCoverImageUrl()) {
             $coverUrl = $issue->getLocalizedCoverImageUrl();
         }
+        $doi = trim((string) $publication->getDoi());
+        $doiObject = $publication->getData('doiObject');
+        $doiUrl = $doiObject ? $this->safeUrl($doiObject->getData('resolvingUrl')) : '';
+        if ($doi !== '' && $doiUrl === '') {
+            $doiUrl = 'https://doi.org/' . preg_replace('#^https?://(dx\.)?doi\.org/#i', '', ltrim($doi, '/'));
+        }
+        $rawGalleys = $this->items($publication->getData('galleys'));
         return [
             'article' => $article,
             'publication' => $publication,
             'sectionTitle' => $sectionTitle,
             'authors' => $authors,
-            'pdf' => $this->findPdfGalley($publication->getData('galleys')),
-            'doi' => (string) $publication->getDoi(),
+            'pdf' => $this->findPdfGalley($rawGalleys),
+            'galleys' => $this->buildGalleyItems($rawGalleys, (int) $article->getData('contextId')),
+            'doi' => $doi,
+            'doiUrl' => $doiUrl,
             'coverUrl' => $coverUrl,
         ];
+    }
+
+    /**
+     * Normalise all primary/remote galleys of a publication with format-appropriate FontAwesome
+     * icons so cards and issue TOCs render PDF, HTML, EPUB, XML/JATS, DOCX, Audio/Video, etc.
+     */
+    protected function buildGalleyItems(array $galleys, int $contextId): array
+    {
+        if (!$galleys) {
+            return [];
+        }
+        static $primaryGenresByContext = [];
+        if ($contextId && !array_key_exists($contextId, $primaryGenresByContext)) {
+            try {
+                $genreDao = DAORegistry::getDAO('GenreDAO');
+                $genres = $genreDao ? $genreDao->getPrimaryByContextId($contextId)->toArray() : [];
+                $primaryGenresByContext[$contextId] = array_map(fn ($g) => (int) $g->getId(), $genres);
+            } catch (Throwable $e) {
+                $primaryGenresByContext[$contextId] = [];
+            }
+        }
+        $primaryGenreIds = $primaryGenresByContext[$contextId] ?? [];
+
+        $out = [];
+        foreach ($galleys as $galley) {
+            if (!$galley) {
+                continue;
+            }
+            $remoteUrl = trim((string) $galley->getData('urlRemote'));
+            $file = $remoteUrl === '' ? $galley->getFile() : null;
+            if ($remoteUrl === '' && $primaryGenreIds && !($file && in_array((int) $file->getGenreId(), $primaryGenreIds, true))) {
+                continue;
+            }
+            $isPdf = (bool) $galley->isPdfGalley();
+            $mime = strtolower((string) ($file ? $file->getData('mimetype') : ''));
+            $label = trim((string) $galley->getGalleyLabel());
+            $upper = strtoupper($label);
+            $icon = 'fa-file-text-o';
+            if ($isPdf || strpos($upper, 'PDF') !== false) {
+                $icon = 'fa-file-pdf-o';
+            } elseif ($remoteUrl !== '') {
+                $icon = 'fa-external-link';
+            } elseif (strpos($mime, 'html') !== false || strpos($upper, 'HTML') !== false) {
+                $icon = 'fa-file-code-o';
+            } elseif (strpos($mime, 'epub') !== false || strpos($upper, 'EPUB') !== false) {
+                $icon = 'fa-book';
+            } elseif (strpos($mime, 'xml') !== false || strpos($upper, 'XML') !== false || strpos($upper, 'JATS') !== false) {
+                $icon = 'fa-code';
+            } elseif (strpos($mime, 'word') !== false || strpos($upper, 'DOC') !== false) {
+                $icon = 'fa-file-word-o';
+            } elseif (strpos($mime, 'audio') !== false || strpos($upper, 'MP3') !== false || strpos($upper, 'AUDIO') !== false) {
+                $icon = 'fa-volume-up';
+            } elseif (strpos($mime, 'video') !== false || strpos($upper, 'MP4') !== false || strpos($upper, 'VIDEO') !== false) {
+                $icon = 'fa-film';
+            }
+            $out[] = [
+                'galley' => $galley,
+                'id' => $galley->getId(),
+                'bestId' => $galley->getBestGalleyId(),
+                'label' => $label !== '' ? $label : 'File',
+                'icon' => $icon,
+                'isPdf' => $isPdf,
+                'remoteUrl' => $remoteUrl !== '' ? $this->safeUrl($remoteUrl) : '',
+            ];
+        }
+        return $out;
     }
 
     /**
@@ -578,12 +735,23 @@ class NusantaraRebornThemePlugin extends ThemePlugin
                 'orcidVerified' => $orcid !== '' && method_exists($author, 'hasVerifiedOrcid') ? (bool) $author->hasVerifiedOrcid() : false,
                 'orcidDisplay' => $orcid !== '' && method_exists($author, 'getOrcidDisplayValue') ? (string) $author->getOrcidDisplayValue() : $orcid,
                 'email' => (string) $author->getEmail(),
+                'countryCode' => $valid ? $code : '',
                 'flag' => $flag,
                 'country' => $country,
                 'affiliation' => implode('; ', $names),
                 'userGroup' => $groupName,
                 'isPrimary' => $primaryId && (int) $author->getId() === $primaryId,
             ];
+        }
+        $hasPrimary = false;
+        foreach ($authors as $author) {
+            if (!empty($author['isPrimary'])) {
+                $hasPrimary = true;
+                break;
+            }
+        }
+        if (!$hasPrimary && $authors) {
+            $authors[0]['isPrimary'] = true;
         }
         $numbered = count($affiliations) > 1;
         foreach ($authors as $i => $author) {
@@ -636,7 +804,7 @@ class NusantaraRebornThemePlugin extends ThemePlugin
         $doiObject = $publication->getData('doiObject');
         $doiUrl = $doiObject ? $this->safeUrl($doiObject->getData('resolvingUrl')) : '';
         if ($doi !== '' && $doiUrl === '') {
-            $doiUrl = 'https://doi.org/' . ltrim($doi, '/');
+            $doiUrl = 'https://doi.org/' . preg_replace('#^https?://(dx\.)?doi\.org/#i', '', ltrim($doi, '/'));
         }
 
         return [
@@ -654,6 +822,233 @@ class NusantaraRebornThemePlugin extends ThemePlugin
             'nrLicenseName' => $this->licenseName((string) $publication->getData('licenseUrl')),
             'nrRelated' => $isPublished ? $this->relatedArticles($context, $article, $issue) : [],
         ];
+    }
+
+    /**
+     * Issue table-of-contents metadata: numbered author affiliations + country flags +
+     * corresponding-author indicator, all primary galleys, DOI links, batched per-article and
+     * issue-wide View / Download statistics, and the offline ISO choropleth author country map.
+     */
+    protected function buildIssueTocData(array $publishedSubmissions, int $contextId): array
+    {
+        $showAffiliations = $this->getOption('showIssueAuthorAffiliations') !== 'hide';
+        $showStats = $this->getOption('showIssueArticleStats') !== 'hide';
+        $showSidebarStatsMap = $this->getOption('showIssueSidebarStatsMap') !== 'hide';
+
+        $submissions = [];
+        $submissionIds = [];
+        foreach ($publishedSubmissions as $section) {
+            foreach ((array) ($section['articles'] ?? []) as $article) {
+                if (!$article || !method_exists($article, 'getId')) {
+                    continue;
+                }
+                $sid = (int) $article->getId();
+                $submissions[$sid] = $article;
+                $submissionIds[] = $sid;
+            }
+        }
+
+        $statsById = (($showStats || $showSidebarStatsMap) && $submissionIds)
+            ? $this->batchUsageTotals($submissionIds, $contextId)
+            : [];
+
+        $items = [];
+        $hasAnyCorresponding = false;
+        $totalAuthors = 0;
+        $totalViews = 0;
+        $totalDownloads = 0;
+        $statsAvailable = !empty($statsById);
+        $countryTallies = [];
+
+        foreach ($submissions as $sid => $article) {
+            $publication = $article->getCurrentPublication();
+            if (!$publication) {
+                continue;
+            }
+            list($authors, $affiliations) = $this->authorsWithAffiliations($publication);
+            $articleCountries = [];
+            foreach ($authors as $author) {
+                $totalAuthors++;
+                if (!empty($author['isPrimary'])) {
+                    $hasAnyCorresponding = true;
+                }
+                $code = $author['countryCode'] ?? '';
+                if ($code === '') {
+                    continue;
+                }
+                if (!isset($countryTallies[$code])) {
+                    $countryTallies[$code] = [
+                        'code' => $code,
+                        'name' => preg_replace('/,\s*United Republic of$/i', '', (string) $author['country']),
+                        'flag' => $author['flag'],
+                        'authors' => 0,
+                        'articles' => 0,
+                    ];
+                }
+                $countryTallies[$code]['authors']++;
+                $articleCountries[$code] = true;
+            }
+            foreach (array_keys($articleCountries) as $code) {
+                $countryTallies[$code]['articles']++;
+            }
+
+            $doi = trim((string) $publication->getDoi());
+            $doiObject = $publication->getData('doiObject');
+            $doiUrl = $doiObject ? $this->safeUrl($doiObject->getData('resolvingUrl')) : '';
+            if ($doi !== '' && $doiUrl === '') {
+                $doiUrl = 'https://doi.org/' . preg_replace('#^https?://(dx\.)?doi\.org/#i', '', ltrim($doi, '/'));
+            }
+            $stat = $statsById[$sid] ?? null;
+            if ($stat) {
+                $totalViews += (int) $stat['rawViews'];
+                $totalDownloads += (int) $stat['rawDownloads'];
+            }
+            $rawGalleys = $this->items($publication->getData('galleys'));
+            $items[$sid] = [
+                'authors' => $authors,
+                'affiliations' => $affiliations,
+                'galleys' => $this->buildGalleyItems($rawGalleys, $contextId),
+                'doi' => $doi,
+                'doiUrl' => $doiUrl,
+                'views' => $stat ? $stat['views'] : null,
+                'downloads' => $stat ? $stat['downloads'] : null,
+            ];
+        }
+
+        uasort($countryTallies, function ($a, $b) {
+            if ($b['authors'] !== $a['authors']) {
+                return $b['authors'] <=> $a['authors'];
+            }
+            if ($b['articles'] !== $a['articles']) {
+                return $b['articles'] <=> $a['articles'];
+            }
+            return strcmp($a['name'], $b['name']);
+        });
+        $countryList = array_values($countryTallies);
+
+        $issueSummary = [
+            'articles' => count($items),
+            'authors' => $totalAuthors,
+            'countries' => count($countryList),
+            'views' => $statsAvailable ? number_format($totalViews) : null,
+            'downloads' => $statsAvailable ? number_format($totalDownloads) : null,
+        ];
+
+        return [
+            'nrIssueArticles' => $items,
+            'nrIssueHasCorresponding' => $hasAnyCorresponding,
+            'nrShowIssueAuthorAffiliations' => $showAffiliations,
+            'nrShowIssueArticleStats' => $showStats,
+            'nrShowIssueSidebarStatsMap' => $showSidebarStatsMap,
+            'nrIssueSummary' => $issueSummary,
+            'nrIssueCountries' => $countryList,
+            'nrIssueWorldMapSvg' => ($showSidebarStatsMap && $countryList) ? $this->renderWorldMapSvg($countryTallies) : '',
+        ];
+    }
+
+    /**
+     * Render a self-contained Robinson-projection SVG world map highlighting active author
+     * countries in dark theme ink with native SVG <title> tooltips.
+     */
+    protected function renderWorldMapSvg(array $activeByCode): string
+    {
+        static $mapData = null;
+        if ($mapData === null) {
+            $path = __DIR__ . '/assets/maps/world-iso2.json';
+            $json = is_file($path) ? @file_get_contents($path) : false;
+            $decoded = $json ? json_decode($json, true) : null;
+            $mapData = (is_array($decoded) && !empty($decoded['countries'])) ? $decoded : [];
+        }
+        if (empty($mapData['countries'])) {
+            return '';
+        }
+        $viewBox = $this->html($mapData['viewBox'] ?? '0 0 640 310');
+        $svg = '<svg class="nr_world_map_svg" viewBox="' . $viewBox . '" role="img" aria-label="'
+            . $this->html(__('plugins.themes.nusantaraReborn.issue.authorCountries')) . '">';
+
+        // Render inactive countries first, then active countries on top so borders and small
+        // territories stand out cleanly.
+        $activePaths = '';
+        foreach ($mapData['countries'] as $code => $d) {
+            if (isset($activeByCode[$code])) {
+                $entry = $activeByCode[$code];
+                $authorLabel = $entry['authors'] === 1
+                    ? __('plugins.themes.nusantaraReborn.issue.oneAuthor')
+                    : __('plugins.themes.nusantaraReborn.issue.manyAuthors', ['num' => $entry['authors']]);
+                $articleLabel = $entry['articles'] === 1
+                    ? __('plugins.themes.nusantaraReborn.archive.oneArticle')
+                    : __('plugins.themes.nusantaraReborn.archive.manyArticles', ['num' => $entry['articles']]);
+                $tip = $entry['name'] . ': ' . $authorLabel . ' (' . $articleLabel . ')';
+                $activePaths .= '<path class="nr_map_land is-active" data-country="' . $this->html($code) . '" d="' . $this->html($d) . '">'
+                    . '<title>' . $this->html($tip) . '</title></path>';
+            } else {
+                $svg .= '<path class="nr_map_land" d="' . $this->html($d) . '"/>';
+            }
+        }
+        $svg .= $activePaths . '</svg>';
+        return $svg;
+    }
+
+    /**
+     * Batch abstract views and file downloads for a list of submission IDs in a single SQL query
+     * using OJS 3.5's StatsPublicationService query builder (zero N+1 overhead).
+     */
+    protected function batchUsageTotals(array $submissionIds, int $contextId): array
+    {
+        $ids = array_values(array_unique(array_filter(array_map('intval', $submissionIds))));
+        if (!$ids) {
+            return [];
+        }
+        $raw = [];
+        foreach ($ids as $sid) {
+            $raw[$sid] = ['views' => 0, 'downloads' => 0];
+        }
+        try {
+            $statsService = app()->get('publicationStats');
+            $defaultArgs = $statsService->getDefaultArgs();
+            $metricsQB = $statsService->getQueryBuilder([
+                'submissionIds' => $ids,
+                'contextIds' => [$contextId],
+                'dateStart' => $defaultArgs['dateStart'],
+                'dateEnd' => $defaultArgs['dateEnd'],
+                'assocTypes' => [
+                    Application::ASSOC_TYPE_SUBMISSION,
+                    Application::ASSOC_TYPE_SUBMISSION_FILE,
+                ],
+            ]);
+            $rows = $metricsQB->getSum([
+                PKPStatisticsHelper::STATISTICS_DIMENSION_SUBMISSION_ID,
+                PKPStatisticsHelper::STATISTICS_DIMENSION_ASSOC_TYPE,
+                PKPStatisticsHelper::STATISTICS_DIMENSION_FILE_TYPE,
+            ])->get();
+            foreach ($rows as $row) {
+                $sid = (int) ($row->submission_id ?? 0);
+                if (!isset($raw[$sid])) {
+                    continue;
+                }
+                if ($statsService->filterRecordAbstract($row)) {
+                    $raw[$sid]['views'] += (int) $row->metric;
+                } elseif (
+                    $statsService->filterRecordPdf($row)
+                    || $statsService->filterRecordHtml($row)
+                    || $statsService->filterRecordOther($row)
+                ) {
+                    $raw[$sid]['downloads'] += (int) $row->metric;
+                }
+            }
+            $formatted = [];
+            foreach ($raw as $sid => $counts) {
+                $formatted[$sid] = [
+                    'views' => number_format($counts['views']),
+                    'downloads' => number_format($counts['downloads']),
+                    'rawViews' => $counts['views'],
+                    'rawDownloads' => $counts['downloads'],
+                ];
+            }
+            return $formatted;
+        } catch (Throwable $e) {
+            return [];
+        }
     }
 
     /**
@@ -960,9 +1355,77 @@ class NusantaraRebornThemePlugin extends ThemePlugin
     }
 
     /**
+     * Extra display metadata (external profile badge and country flag) for each user on the
+     * OJS 3.5 Editorial Masthead page, keyed by user ID.
+     */
+    protected function buildMastheadExtras($templateMgr): array
+    {
+        $extras = [];
+        $addUser = function ($user) use (&$extras) {
+            if (!$user || !method_exists($user, 'getId')) {
+                return;
+            }
+            $uid = (int) $user->getId();
+            if (!$uid || isset($extras[$uid])) {
+                return;
+            }
+            $url = method_exists($user, 'getUrl') ? $this->safeUrl($user->getUrl()) : '';
+            $host = $url !== '' ? strtolower((string) parse_url($url, PHP_URL_HOST)) : '';
+            $isScopus = $host !== '' && (substr($host, -10) === 'scopus.com');
+            $label = 'Profile';
+            if ($isScopus) {
+                $label = 'Scopus';
+            } elseif ($host !== '' && strpos($host, 'scholar.google.') !== false) {
+                $label = 'Scholar';
+            }
+            $code = method_exists($user, 'getCountry') ? strtoupper(trim((string) $user->getCountry())) : '';
+            $validCountry = (bool) preg_match('/^[A-Z]{2}$/', $code);
+            $extras[$uid] = [
+                'profileUrl' => $url,
+                'profileLabel' => $label,
+                'isScopus' => $isScopus,
+                'flag' => $validCountry ? $this->countryCodeToFlag($code) : '',
+                'country' => $validCountry ? ((method_exists($user, 'getCountryLocalized') ? $user->getCountryLocalized() : '') ?: $code) : '',
+            ];
+        };
+
+        foreach ((array) $templateMgr->getTemplateVars('mastheadUsers') as $groupUsers) {
+            foreach ((array) $groupUsers as $entry) {
+                if (is_array($entry) && isset($entry['user'])) {
+                    $addUser($entry['user']);
+                }
+            }
+        }
+        foreach ($this->items($templateMgr->getTemplateVars('reviewers')) as $reviewer) {
+            $addUser($reviewer);
+        }
+        return $extras;
+    }
+
+    /**
+     * Accept only https:// URLs for the Editor-in-Chief photo, or same-host http(s) URLs so
+     * local OJS media library uploads work during development while external http:// URLs stay blocked.
+     */
+    protected function editorInChiefPhotoUrl($request): string
+    {
+        $raw = trim((string) $this->getOption('editorInChiefPhoto'));
+        if ($https = $this->safeUrl($raw, ['https'])) {
+            return $https;
+        }
+        if ($http = $this->safeUrl($raw, ['http'])) {
+            $baseHost = strtolower((string) parse_url((string) $request->getBaseUrl(), PHP_URL_HOST));
+            $photoHost = strtolower((string) parse_url($http, PHP_URL_HOST));
+            if ($baseHost !== '' && $baseHost === $photoHost) {
+                return $http;
+            }
+        }
+        return '';
+    }
+
+    /**
      * Publisher URL: theme option only. No institutional default.
      */
-    protected function publisherUrl($context)
+    protected function publisherUrl()
     {
         return $this->safeUrl($this->getOption('publisherUrl'));
     }
@@ -1353,7 +1816,12 @@ class NusantaraRebornThemePlugin extends ThemePlugin
             $config->set('HTML.Allowed', ($allowed !== '' ? $allowed . ',' : '') . $extra);
             $config->set('Attr.AllowedFrameTargets', ['_blank']);
             $config->set('URI.AllowedSchemes', ['http' => true, 'https' => true, 'mailto' => true, 'tel' => true]);
-            $config->set('Cache.SerializerPath', 'cache');
+            $cachePath = \PKP\core\Core::getBaseDir() . '/cache';
+            if (is_dir($cachePath) && is_writable($cachePath)) {
+                $config->set('Cache.SerializerPath', $cachePath);
+            } else {
+                $config->set('Cache.DefinitionImpl', null);
+            }
             $purifier = new \HTMLPurifier($config);
         }
         return $purifier->purify($html);
@@ -1408,6 +1876,22 @@ class NusantaraRebornThemePlugin extends ThemePlugin
             }
         }
         return '';
+    }
+
+    protected function latestArticlesCount(): int
+    {
+        $val = (int) $this->getOption('latestArticlesCount');
+        return in_array($val, [3, 4, 5], true) ? $val : 3;
+    }
+
+    /**
+     * Relative asset path with a modification-time query parameter so browsers never stay stuck
+     * on an outdated cached stylesheet or script when theme files change.
+     */
+    protected function assetPathWithVersion(string $relativePath): string
+    {
+        $mtime = @filemtime(__DIR__ . '/' . ltrim($relativePath, '/'));
+        return $mtime ? ($relativePath . '?v=' . $mtime) : $relativePath;
     }
 
     protected function presetId()

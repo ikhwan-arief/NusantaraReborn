@@ -12,7 +12,7 @@ Pilih paket sesuai versi OJS. Paket untuk satu versi **tidak** dapat dipakai di 
 |---|---|---|---|---|
 | OJS 3.3 (diuji 3.3.0-24) | 1.x | **1.0.5.0** | [`dist/ojs33/nusantaraReborn-1.0.5.0.tar.gz`](dist/ojs33/nusantaraReborn-1.0.5.0.tar.gz) | [v1.0.5.0](../../releases/tag/v1.0.5.0) |
 | OJS 3.4 (diuji 3.4.0-12) | 3.x | **3.0.3.0** | [`dist/ojs34/nusantaraReborn-3.0.3.0.tar.gz`](dist/ojs34/nusantaraReborn-3.0.3.0.tar.gz) | [v3.0.3.0](../../releases/tag/v3.0.3.0) |
-| OJS 3.5 (diuji 3.5.0-6) | 2.x | **2.0.3.0** | [`dist/ojs35/nusantaraReborn-2.0.3.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.3.0.tar.gz) | [v2.0.3.0](../../releases/tag/v2.0.3.0) |
+| OJS 3.5 (diuji 3.5.0-6 / 3.5.0-7) | 2.x | **2.0.4.0** | [`dist/ojs35/nusantaraReborn-2.0.4.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.4.0.tar.gz) | [v2.0.4.0](../../releases/tag/v2.0.4.0) |
 
 Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 setiap paket ada di [`dist/SHA256SUMS`](dist/SHA256SUMS). Versi lama tetap disimpan di `dist/` sebagai arsip; gunakan versi terbaru.
 
@@ -29,7 +29,7 @@ Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 set
 - **Multibahasa**: antarmuka theme dalam bahasa Indonesia dan Inggris, dan setiap isian teks dapat diisi per bahasa.
 - **Data terstruktur** untuk mesin pencari, dan **tanpa klaim palsu**: isian kosong disembunyikan, tidak pernah diganti teks contoh.
 - **Keamanan**: konten HTML disaring dengan HTMLPurifier bawaan OJS; skrip, iframe, dan atribut berbahaya selalu dibuang.
-- **Khusus OJS 3.5**: afiliasi ROR, ORCID terverifikasi, pernyataan ketersediaan data, grafik statistik penggunaan, dan slider *Highlights*.
+- **Khusus OJS 3.5**: afiliasi ROR, ORCID terverifikasi, pernyataan ketersediaan data, grafik statistik penggunaan, slider *Highlights*, beranda dengan baris 3 kolom (*Current Issue*, *Editor-in-Chief*, *Announcements*) dan pilihan 3–5 kartu *Latest Articles*, kartu multi-galley (PDF, HTML, EPUB, XML, dll.) dengan penanda penulis korespondensi, serta halaman *Issue* 2 kolom dengan afiliasi/bendera penulis, statistik *Views & Downloads* per artikel, kotak *Issue Statistics*, dan peta dunia sebaran negara penulis (*offline SVG*).
 
 ## Instalasi singkat
 

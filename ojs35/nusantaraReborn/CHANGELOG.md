@@ -1,5 +1,25 @@
 # Changelog — NusantaraReborn (OJS 3.5 track)
 
+## 2.0.4.0 — 2026-12-23
+
+Homepage layout refinement, 2-column Issue Table of Contents with statistics and offline author-country choropleth map, multi-format galley support, and masthead enhancements.
+
+- **Homepage:**
+  - Combined *Current Issue*, *Editor-in-Chief*, and *Announcements* into a balanced 3-column showcase row (adapting automatically to 1, 2, or 3 columns depending on enabled sections).
+  - Added a theme option to display **3, 4, or 5** cards in the *Latest Articles* row on desktop (`latestArticlesCount`, default: `3`).
+  - Kept homepage *Latest Articles* cards clean without per-author country flags while marking the corresponding author (`*`) with a legend.
+  - Dynamic 1-to-4 column grid for full-width sidebar custom blocks above the footer (`.nr_sidebar_band`).
+- **Issue Table of Contents (`issue.tpl`, `issue_toc.tpl`, `article_summary.tpl`):**
+  - Redesigned as a 2-column layout: article cards on the left and a proportional issue cover card, *Issue Statistics* summary box (Articles, Authors, Views, Downloads), and an offline Robinson-projection *Author Countries* SVG choropleth map with country-flag tallies (authors and articles per country) on the right.
+  - Added per-article numbered author affiliations with country flags and batched per-article *Views* and *Downloads* badges (fetched in a single aggregated query via `StatsPublicationService`, avoiding N+1 queries).
+  - Added three theme settings (`showIssueAuthorAffiliations`, `showIssueArticleStats`, `showIssueSidebarStatsMap`, all defaulting to *Show*) so journals can toggle each element independently.
+- **Article Cards & Galleys:**
+  - Supported all primary and remote galley formats on article cards and issue TOCs (PDF, HTML, EPUB, XML/JATS, DOCX, Audio/Video, Remote URL) with format-appropriate icons, rather than PDF only.
+  - Resolved clickable DOI links consistently from `doiObject` with fallback to `https://doi.org/<doi>`.
+- **Editorial Masthead & OJS 3.5 Compatibility:**
+  - Styled OJS 3.5 native masthead user entries with external profile badges (e.g. Scopus, Scholar, Profile) alongside verified ORCID icons and country flags from user profiles, plus an option to show or hide the *Editorial History* link and page (`showEditorialHistory`, default: *Show*).
+  - Fixed `HTMLPurifier` cache path resolution on OJS 3.5 (`Core::getBaseDir() . '/cache'`), fixed `{$num}` plural-safe placeholder in the settings guide navigation status message, and added automatic `filemtime` asset versioning on theme CSS/JS URLs so browsers load updated theme assets immediately without manual cache clearing.
+
 ## 2.0.3.0 — 2026-11-20
 
 Clean-up release; no visible change on public pages.

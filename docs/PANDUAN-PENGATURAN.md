@@ -87,12 +87,17 @@ Setiap baris hanya tampil bila diisi. Kotak hilang bila semua baris kosong.
 | **URL foto** | Unggah foto potret (rasio sekitar 4:5) melalui pustaka berkas OJS atau tempat lain yang aman, lalu tempel alamat `https://`. Alamat `http://` diabaikan. Jika kosong, tampil ikon. |
 | **Biografi singkat** | 2–3 kalimat, tanpa format HTML. |
 
-### Halaman artikel
+### Halaman artikel, terbitan (issue), dan masthead
 
 | Isian | Arti |
 |---|---|
+| **Jumlah artikel terbaru di beranda** | *(OJS 3.5)* Pilihan `3`, `4`, atau `5` kartu artikel pada baris *Artikel Terbaru* di beranda (bawaan: `3`). |
 | **Email penulis korespondensi** | Bawaan: *Sembunyikan*. Pilih *Tampilkan* hanya bila penulis telah menyetujui alamat emailnya dipublikasikan. |
 | **Tanggal editorial** | Bawaan: *Tampilkan*. Menampilkan tanggal dikirim, direvisi, dan diterima pada artikel terbit (tanpa identitas editor/penelaah). Pilih *Sembunyikan* bila jurnal tidak ingin mempublikasikannya. |
+| **Afiliasi penulis dan bendera negara di halaman terbitan** | *(OJS 3.5)* Bawaan: *Tampilkan*. Menampilkan daftar afiliasi institusi bernomor beserta bendera negara di bawah nama penulis pada daftar isi terbitan. |
+| **Statistik artikel (Views & Downloads) di halaman terbitan** | *(OJS 3.5)* Bawaan: *Tampilkan*. Menampilkan lencana *Views* dan *Downloads* langsung pada setiap kartu artikel di halaman terbitan. |
+| **Statistik terbitan dan peta negara penulis di halaman terbitan** | *(OJS 3.5)* Bawaan: *Tampilkan*. Menampilkan kotak *Statistik Terbitan* dan *Peta Dunia Sebaran Negara Penulis* (SVG offline dengan rincian bendera negara) di bawah sampul pada kolom kanan halaman terbitan. |
+| **Tautan dan halaman Riwayat Editorial** | *(OJS 3.5)* Bawaan: *Tampilkan*. Pilih *Sembunyikan* bila jurnal tidak ingin menampilkan halaman *Editorial History*. |
 
 ---
 

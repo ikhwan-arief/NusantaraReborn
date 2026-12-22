@@ -26,7 +26,7 @@ python3 -I "$ROOT/scripts/make-presets-css.py" >/dev/null
 python3 -I "$ROOT/scripts/make-locales.py" "$TRACK" >/dev/null
 
 rm -rf "$STAGE"
-mkdir -p "$STAGE"/{styles,js,assets/heroes,assets/covers,assets/ornaments}
+mkdir -p "$STAGE"/{styles,js,assets/heroes,assets/covers,assets/ornaments,assets/maps}
 
 # Version-specific runtime files.
 cp "$SRC/index.php" "$SRC/$PLUGIN_PHP" "$SRC/version.xml" "$STAGE/"
@@ -39,6 +39,7 @@ cp "$ROOT/shared/js/nusantara.js" "$STAGE/js/"
 cp "$ROOT"/shared/assets/heroes/*.webp "$STAGE/assets/heroes/"
 cp "$ROOT"/shared/assets/covers/*.svg "$STAGE/assets/covers/"
 cp "$ROOT"/shared/assets/ornaments/*.svg "$STAGE/assets/ornaments/"
+cp "$ROOT"/shared/assets/maps/*.json "$STAGE/assets/maps/"
 cp "$ROOT/shared/assets/ASSET-MANIFEST.txt" "$STAGE/assets/"
 mkdir -p "$STAGE/docs" && cp "$ROOT/docs/PANDUAN-PENGATURAN.md" "$STAGE/docs/"
 cp "$ROOT/shared/package/LICENSE" "$ROOT/shared/package/LICENSE-GPL-3.0.txt" "$ROOT/shared/package/NOTICE.md" "$STAGE/"
