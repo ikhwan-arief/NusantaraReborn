@@ -10,9 +10,9 @@ Pilih paket sesuai versi OJS. Paket untuk satu versi **tidak** dapat dipakai di 
 
 | Versi OJS | Seri theme | Versi terbaru | Paket | Rilis |
 |---|---|---|---|---|
-| OJS 3.3 (diuji 3.3.0-24) | 1.x | **1.0.5.0** | [`dist/ojs33/nusantaraReborn-1.0.5.0.tar.gz`](dist/ojs33/nusantaraReborn-1.0.5.0.tar.gz) | [v1.0.5.0](../../releases/tag/v1.0.5.0) |
-| OJS 3.4 (diuji 3.4.0-12) | 3.x | **3.0.3.0** | [`dist/ojs34/nusantaraReborn-3.0.3.0.tar.gz`](dist/ojs34/nusantaraReborn-3.0.3.0.tar.gz) | [v3.0.3.0](../../releases/tag/v3.0.3.0) |
-| OJS 3.5 (diuji 3.5.0-6 / 3.5.0-7) | 2.x | **2.0.4.0** | [`dist/ojs35/nusantaraReborn-2.0.4.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.4.0.tar.gz) | [v2.0.4.0](../../releases/tag/v2.0.4.0) |
+| OJS 3.3 (diuji 3.3.0-23 / 3.3.0-24) | 1.x | **1.0.6.0** | [`dist/ojs33/nusantaraReborn-1.0.6.0.tar.gz`](dist/ojs33/nusantaraReborn-1.0.6.0.tar.gz) | [v1.0.6.0](../../releases/tag/v1.0.6.0) |
+| OJS 3.4 (diuji 3.4.0-12 / 3.4.0-13) | 3.x | **3.0.4.0** | [`dist/ojs34/nusantaraReborn-3.0.4.0.tar.gz`](dist/ojs34/nusantaraReborn-3.0.4.0.tar.gz) | [v3.0.4.0](../../releases/tag/v3.0.4.0) |
+| OJS 3.5 (diuji 3.5.0-6 / 3.5.0-7) | 2.x | **2.0.5.0** | [`dist/ojs35/nusantaraReborn-2.0.5.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.5.0.tar.gz) | [v2.0.5.0](../../releases/tag/v2.0.5.0) |
 
 Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 setiap paket ada di [`dist/SHA256SUMS`](dist/SHA256SUMS). Versi lama tetap disimpan di `dist/` sebagai arsip; gunakan versi terbaru.
 
@@ -21,15 +21,16 @@ Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 set
 - **Lima preset warna** bernuansa Nusantara: Zamrud Khatulistiwa (hijau-emas), Bahari Nusantara (biru-turkuois), Batik Sogan (cokelat-tembaga), Merah Putih (merah-arang), dan Tenun Senja (nila-terakota). Semua preset lolos uji kontras WCAG 2.1 AA.
 - **Ornamen Nusantara** halus di header, hero, dan footer, yang dapat dimatikan. Area baca selalu polos.
 - **Font sistem** (tanpa permintaan ke server luar) atau pasangan **Google Fonts** sesuai preset.
-- **Beranda lengkap**: hero dengan teks dan tombol aksi, *About the Journal* beserta sorotan profil, kotak *Journal Information*, terbitan terkini, artikel terbaru, pengumuman, dan kartu Editor-in-Chief.
-- **Halaman artikel**: panel unduh PDF dan sitasi, informasi artikel (DOI, statistik), tanggal editorial (opsional), penulis korespondensi, lisensi, dan artikel terkait. Bendera negara ditampilkan dari afiliasi penulis.
-- **Dewan Redaksi** (OJS 3.3 dan 3.4): daftar HTML berformat Heading 2 dan daftar berpoin otomatis menjadi kartu profil dan tabel berbendera. Di OJS 3.5, *masthead* dan riwayat editorial bawaan OJS ikut ditata.
+- **Beranda lengkap & proporsional**: hero dengan teks dan tombol aksi, *About the Journal* beserta sorotan profil, kotak *Journal Information*, baris terpadu 1–3 kolom (*Current Issue*, *Editor-in-Chief*, *Announcements*), pilihan 3, 4, atau 5 kartu *Latest Articles* dengan penanda penulis korespondensi (`*`) dan dukungan multi-galley (PDF, HTML, EPUB, XML/JATS, DOCX, dll.), serta pita blok kustom dinamis 1–4 kolom di atas footer.
+- **Halaman terbitan (Issue TOC) 2 kolom**: daftar artikel di kiri dengan afiliasi bernomor, bendera negara penulis, multi-galley, DOI, dan statistik *Views & Downloads* per artikel dalam satu query batch; kolom kanan menampilkan sampul proporsional, kotak *Issue Statistics*, serta peta dunia *Author Countries* (*offline SVG*) lengkap dengan rincian bendera negara (masing-masing dapat diaktifkan/disembunyikan).
+- **Halaman artikel**: pembaca PDF inline bawaan OJS (`pdfJsViewer`, *lazy-loaded*) langsung di bawah abstrak & kata kunci, diikuti referensi dan grafik statistik unduhan; panel kanan atas berisi tombol *Download PDF*, *View Online*, salin tautan, dan *Share* (termasuk WhatsApp), diikuti langsung oleh *How to Cite*, informasi artikel (DOI, statistik), tanggal editorial (opsional), penulis korespondensi, lisensi, dan artikel terkait.
+- **Dewan Redaksi** (OJS 3.3 dan 3.4): daftar HTML berformat Heading 2 dan daftar berpoin otomatis menjadi kartu profil dan tabel berbendera. Di OJS 3.5, *masthead* bawaan OJS ditata dengan lencana profil eksternal (Scopus/Scholar), ORCID terverifikasi, bendera negara, serta opsi menampilkan/menyembunyikan *Editorial History*.
 - **Halaman kebijakan (Custom Page)**: daftar isi *On this page*, bagian bernomor dengan ikon, kotak catatan, dan daftar dua kolom, dibentuk otomatis dari Heading 2.
 - **Menu responsif** dari Navigasi OJS, *breadcrumb*, dan penanda halaman aktif.
 - **Multibahasa**: antarmuka theme dalam bahasa Indonesia dan Inggris, dan setiap isian teks dapat diisi per bahasa.
-- **Data terstruktur** untuk mesin pencari, dan **tanpa klaim palsu**: isian kosong disembunyikan, tidak pernah diganti teks contoh.
-- **Keamanan**: konten HTML disaring dengan HTMLPurifier bawaan OJS; skrip, iframe, dan atribut berbahaya selalu dibuang.
-- **Khusus OJS 3.5**: afiliasi ROR, ORCID terverifikasi, pernyataan ketersediaan data, grafik statistik penggunaan, slider *Highlights*, beranda dengan baris 3 kolom (*Current Issue*, *Editor-in-Chief*, *Announcements*) dan pilihan 3–5 kartu *Latest Articles*, kartu multi-galley (PDF, HTML, EPUB, XML, dll.) dengan penanda penulis korespondensi, serta halaman *Issue* 2 kolom dengan afiliasi/bendera penulis, statistik *Views & Downloads* per artikel, kotak *Issue Statistics*, dan peta dunia sebaran negara penulis (*offline SVG*).
+- **Ramah SEO & Pengindeks Ilmiah**: mempertahankan 100% metadata `citation_*` (Google Scholar / Highwire Press) dan `DC.*` (Dublin Core) bawaan OJS, diperkaya dengan JSON-LD Schema.org (`ScholarlyArticle` lengkap dengan `encoding` PDF akses terbuka, `isAccessibleForFree`, `pageStart`/`pageEnd`; `PublicationIssue`; `CollectionPage`; `BreadcrumbList`; `Periodical`), `<link rel="license">`, elemen `<time datetime>`, dan pemuatan cepat tanpa query N+1.
+- **Keamanan & tanpa klaim palsu**: isian kosong disembunyikan (tidak pernah diganti teks contoh); konten HTML disaring dengan HTMLPurifier bawaan OJS.
+- **Fitur native OJS 3.4 & 3.5**: pernyataan ketersediaan data dan grafik statistik penggunaan bawaan Default Theme; khusus OJS 3.5 juga mendukung multi-afiliasi ROR, ORCID terverifikasi, dan slider *Highlights*.
 
 ## Instalasi singkat
 
@@ -97,6 +98,6 @@ Developed by Ikhwan Arief (ikhwan[at]unand.ac.id). Copyright (c) 2026 Ikhwan Ari
 
 **NusantaraReborn** is a general scholarly journal theme with an Indonesian character for **OJS 3.3 (series 1.x), OJS 3.4 (3.x) and OJS 3.5 (2.x)**. Download the package that matches your OJS version from [`dist/`](dist/) or [Releases](../../releases), upload it unchanged under *Settings > Website > Plugins*, enable it and select it under *Appearance > Theme*.
 
-Features: five WCAG AA-checked colour presets, optional Nusantara ornaments, system or Google fonts, a full homepage (hero, journal information, current issue, latest articles, announcements, Editor-in-Chief card), an enriched article page, Editorial Team cards and flagged tables, structured policy pages built from Heading 2 sections, a responsive menu from OJS Navigation, Indonesian and English locales, and HTMLPurifier sanitising. Empty settings are hidden and never replaced by sample claims. On OJS 3.5 it also supports ROR affiliations, verified ORCID, data availability, usage charts and Highlights.
+Features across all three OJS tracks: five WCAG AA-checked colour presets, optional Nusantara ornaments, system or Google fonts, a full homepage (hero, journal information, balanced 1–3 column Current Issue / Editor-in-Chief / Announcements showcase, configurable 3–5 Latest Articles cards with multi-format galleys and corresponding-author markers), a 2-column Issue Table of Contents (numbered author affiliations with country flags, batched Views & Downloads statistics, Issue Statistics box, and offline SVG world choropleth map of author countries), an enriched article page with inline PDF.js viewer below the abstract and streamlined sidebar actions + How to Cite, Editorial Team cards/tables (3.3/3.4) or native Masthead badges & flags (3.5), structured policy pages, full Google Scholar / Dublin Core preservation + rich Schema.org JSON-LD (`ScholarlyArticle` with open-access PDF `MediaObject`, `PublicationIssue`, `CollectionPage`, `BreadcrumbList`), and HTMLPurifier sanitising.
 
 Guides (Indonesian): [OJS 3.3 user guide](docs/Panduan-NusantaraReborn-OJS33.pdf), [custom colours with the journal style sheet](docs/Panduan-Warna-Kustom-NusantaraReborn.pdf) (all versions), [settings guide](docs/PANDUAN-PENGATURAN.md). Code: GPL-3.0-or-later; original documentation and visual assets: CC BY-NC 4.0.

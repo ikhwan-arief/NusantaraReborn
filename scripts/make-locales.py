@@ -191,7 +191,9 @@ S = {
     "article.referencesPreview": ("Referensi", "References"),
     "article.viewAllReferences": ("Lihat Semua Referensi", "View All References"),
     "article.downloadPdf": ("Unduh PDF", "Download PDF"),
-    "article.readOnline": ("Baca daring", "Read online"),
+    "article.readOnline": ("Lihat Daring", "View Online"),
+    "article.fullScreen": ("Layar Penuh", "Full Screen"),
+    "article.pdfNotAvailable": ("Berkas PDF teks lengkap belum diunggah", "Full-text PDF not yet uploaded"),
     "article.share": ("Bagikan", "Share"),
     "article.copyLink": ("Salin tautan", "Copy link"),
     "article.copyCitation": ("Salin Sitasi", "Copy Citation"),
@@ -233,23 +235,12 @@ TARGETS = {"33": (("id_ID", 0), ("en_US", 1)), "34": (("id", 0), ("en", 1)), "35
 
 # Strings a track never uses: OJS 3.4/3.5 leave the copy-citation button to the CSL plugin, and
 # OJS 3.5 renders the Editorial Team from its native masthead (no subject area or office box).
-NEW_35_ONLY = {
-    "option.latestArticlesCount.label", "option.latestArticlesCount.description",
-    "option.latestArticlesCount.3", "option.latestArticlesCount.4", "option.latestArticlesCount.5",
-    "option.showIssueAuthorAffiliations.label", "option.showIssueAuthorAffiliations.description",
-    "option.showIssueArticleStats.label", "option.showIssueArticleStats.description",
-    "option.showIssueSidebarStatsMap.label", "option.showIssueSidebarStatsMap.description",
-    "option.showEditorialHistory.label", "option.showEditorialHistory.description",
-    "issue.statistics", "issue.articlesPublished", "issue.totalAuthors", "issue.totalViews",
-    "issue.totalDownloads", "issue.authorCountries", "issue.oneAuthor", "issue.manyAuthors",
-    "issue.correspondingLegend",
-}
+UNUSED_LEGACY = {"home.inThisIssue", "home.viewAllIssues"}
 SKIP = {
-    "33": NEW_35_ONLY,
-    "34": {"article.copyCitation"} | NEW_35_ONLY,
+    "33": {"option.showEditorialHistory.label", "option.showEditorialHistory.description"} | UNUSED_LEGACY,
+    "34": {"article.copyCitation", "option.showEditorialHistory.label", "option.showEditorialHistory.description"} | UNUSED_LEGACY,
     "35": {"article.copyCitation", "editorial.office", "editorial.publishedBy", "editorial.subjectArea",
-           "editorial.openAccessText", "option.subjectAreaLabel.label", "option.subjectAreaLabel.description",
-           "home.inThisIssue", "home.viewAllIssues"},
+           "editorial.openAccessText", "option.subjectAreaLabel.label", "option.subjectAreaLabel.description"} | UNUSED_LEGACY,
 }
 
 

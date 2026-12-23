@@ -55,6 +55,9 @@ msgstr "Download PDF"
 msgid "plugins.themes.nusantaraReborn.article.downloads"
 msgstr "Downloads"
 
+msgid "plugins.themes.nusantaraReborn.article.fullScreen"
+msgstr "Full Screen"
+
 msgid "plugins.themes.nusantaraReborn.article.information"
 msgstr "Article Information"
 
@@ -70,8 +73,11 @@ msgstr "Browse the Archive"
 msgid "plugins.themes.nusantaraReborn.article.pagesShort"
 msgstr "pp. {$pages}"
 
+msgid "plugins.themes.nusantaraReborn.article.pdfNotAvailable"
+msgstr "Full-text PDF not yet uploaded"
+
 msgid "plugins.themes.nusantaraReborn.article.readOnline"
-msgstr "Read online"
+msgstr "View Online"
 
 msgid "plugins.themes.nusantaraReborn.article.received"
 msgstr "Received"

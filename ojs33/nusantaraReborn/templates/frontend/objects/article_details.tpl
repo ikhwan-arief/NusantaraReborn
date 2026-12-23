@@ -1,6 +1,7 @@
 {**
- * NusantaraReborn theme for OJS 3.3 — article landing page. Every core hook, the Citation Style Language markup and the
- * bibliographic data remain OJS-rendered. Includes the 3.3.0-24 copyright-statement escaping.
+ * NusantaraReborn theme for OJS 3.3 — article landing page. Every core hook, inline PDF.js viewer (when a PDF galley exists),
+ * the Citation Style Language markup directly below the primary action box and the bibliographic data remain OJS-rendered.
+ * Includes the 3.3.0-24 copyright-statement escaping.
  * Developed by Ikhwan Arief (ikhwan[at]unand.ac.id).
  * Copyright (c) 2026 Ikhwan Arief. Copyright held by the application developer.
  * Derived from templates/frontend/objects/article_details.tpl:
@@ -31,7 +32,7 @@
 					<h2 class="pkp_screen_reader">{translate key="article.authors"}</h2>
 					<ul class="authors nr_authors">
 						{foreach from=$nrAuthors item=nrAuthor name=nrAuthors}
-							<li><span class="name">{$nrAuthor.name|escape}</span>{if $nrAuthor.affIndex}<sup>{$nrAuthor.affIndex}</sup>{/if}{if $nrAuthor.orcid}<a class="nr_orcid" href="{$nrAuthor.orcid|escape}" target="_blank" rel="noopener" title="ORCID {$nrAuthor.orcid|escape}"><span aria-hidden="true">iD</span><span class="pkp_screen_reader">ORCID {$nrAuthor.orcid|escape}</span></a>{/if}{if $nrAuthor.isPrimary && $nrCorresponding.email}<a class="nr_mail" href="mailto:{$nrCorresponding.email|escape}" title="{translate|escape key="plugins.themes.nusantaraReborn.article.correspondingAuthor"}"><span class="fa fa-envelope-o" aria-hidden="true"></span><span class="pkp_screen_reader">{translate key="plugins.themes.nusantaraReborn.article.correspondingAuthor"}</span></a>{/if}{if !$smarty.foreach.nrAuthors.last}<span class="nr_sep">,</span>{/if}</li>
+							<li><span class="name">{$nrAuthor.name|escape}</span>{if $nrAuthor.affText}<sup>{$nrAuthor.affText|escape}</sup>{/if}{if $nrAuthor.userGroup}<span class="nr_user_group">({$nrAuthor.userGroup|escape})</span>{/if}{if $nrAuthor.orcid}<a class="nr_orcid" href="{$nrAuthor.orcid|escape}" target="_blank" rel="noopener" title="ORCID {$nrAuthor.orcid|escape}"><span aria-hidden="true">iD</span><span class="pkp_screen_reader">ORCID {$nrAuthor.orcid|escape}</span></a>{/if}{if $nrAuthor.isPrimary && $nrCorresponding.email}<a class="nr_mail" href="mailto:{$nrCorresponding.email|escape}" title="{translate|escape key="plugins.themes.nusantaraReborn.article.correspondingAuthor"}"><span class="fa fa-envelope-o" aria-hidden="true"></span><span class="pkp_screen_reader">{translate key="plugins.themes.nusantaraReborn.article.correspondingAuthor"}</span></a>{/if}{if !$smarty.foreach.nrAuthors.last}<span class="nr_sep">,</span>{/if}</li>
 						{/foreach}
 					</ul>
 					{if $nrAffiliations}
@@ -46,22 +47,18 @@
 
 			{if $nrDates}
 				<dl class="nr_dates">
-					{if $nrDates.received}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.received"}</dt><dd>{$nrDates.received|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.revised}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.revised"}</dt><dd>{$nrDates.revised|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.accepted}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.accepted"}</dt><dd>{$nrDates.accepted|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.published}<div><dt>{translate key="submissions.published"}</dt><dd>{$nrDates.published|date_format:$dateFormatLong}</dd></div>{/if}
+					{if $nrDates.received}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.received"}</dt><dd><time datetime="{$nrDates.received|date_format:"%Y-%m-%d"}">{$nrDates.received|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.revised}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.revised"}</dt><dd><time datetime="{$nrDates.revised|date_format:"%Y-%m-%d"}">{$nrDates.revised|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.accepted}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.accepted"}</dt><dd><time datetime="{$nrDates.accepted|date_format:"%Y-%m-%d"}">{$nrDates.accepted|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.published}<div><dt>{translate key="submissions.published"}</dt><dd><time datetime="{$nrDates.published|date_format:"%Y-%m-%d"}">{$nrDates.published|date_format:$dateFormatLong}</time></dd></div>{/if}
 				</dl>
 			{/if}
 
-			{foreach from=$pubIdPlugins item=pubIdPlugin}
-				{if $pubIdPlugin->getPubIdType() != 'doi'}{continue}{/if}
-				{assign var=pubId value=$article->getStoredPubId($pubIdPlugin->getPubIdType())}
-				{if $pubId}
-					{assign var="doiUrl" value=$pubIdPlugin->getResolvingURL($currentJournal->getId(), $pubId)|escape}
-					<div class="item doi nr_doi_line"><span class="nr_doi_icon" aria-hidden="true">doi</span><a href="{$doiUrl}">{$doiUrl}</a></div>
-				{/if}
-			{/foreach}
+			{if $nrDoiUrl}
+				<div class="item doi nr_doi_line"><span class="nr_doi_icon" aria-hidden="true">doi</span><a href="{$nrDoiUrl|escape}">{$nrDoiUrl|escape}</a></div>
+			{/if}
 
+			{* 1. ABSTRACT (+ Keywords inside/under Abstract before Full-Text PDF) *}
 			{if $publication->getLocalizedData('abstract')}
 				<section class="item abstract nr_box">
 					<h2 class="label nr_title">{translate key="article.abstract"}</h2>
@@ -76,8 +73,33 @@
 				</section>
 			{/if}
 
-			{call_hook name="Templates::Article::Main"}
+			{* 2. INLINE PDF GALLEY VIEWER (OJS PDF.js viewer) *}
+			{if $nrPdfEmbedUrl}
+				<section class="item nr_inline_pdf" id="nrInlinePdf">
+					<div class="nr_section_head nr_inline_pdf_head">
+						<h2 class="label nr_title">{$nrPdfGalley->getGalleyLabel()|escape}</h2>
+						<div class="nr_inline_pdf_tools">
+							{if $nrPdfViewUrl}
+								<a class="nr_btn nr_btn_outline nr_btn_small" href="{$nrPdfViewUrl|escape}" target="_blank" rel="noopener">
+									<span class="fa fa-arrows-alt" aria-hidden="true"></span>
+									<span>{translate key="plugins.themes.nusantaraReborn.article.fullScreen"}</span>
+								</a>
+							{/if}
+							{if $nrPdfDownloadUrl}
+								<a class="nr_btn nr_btn_primary nr_btn_small" href="{$nrPdfDownloadUrl|escape}">
+									<span class="fa fa-download" aria-hidden="true"></span>
+									<span>{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}</span>
+								</a>
+							{/if}
+						</div>
+					</div>
+					<div class="nr_inline_pdf_frame">
+						<iframe src="{$nrPdfEmbedUrl|escape}" title="{$nrPdfGalley->getGalleyLabel()|escape}: {$publication->getLocalizedTitle()|strip_tags|escape}" loading="lazy" allow="fullscreen" webkitallowfullscreen="webkitallowfullscreen"></iframe>
+					</div>
+				</section>
+			{/if}
 
+			{* 3. REFERENCES *}
 			{if $parsedCitations || $publication->getData('citationsRaw')}
 				<section class="item references nr_references" id="nrReferences">
 					<div class="nr_section_head">
@@ -92,12 +114,15 @@
 								{/foreach}
 							</ol>
 						{else}
-							<div id="nrReferenceList" class="nr_raw_references">{$publication->getData('citationsRaw')|escape}</div>
+							<div id="nrReferenceList" class="nr_raw_references">{$publication->getData('citationsRaw')|escape|nl2br}</div>
 						{/if}
 					</div>
 					<button type="button" class="nr_link_button nr_references_more" data-nr-references-toggle aria-controls="nrReferenceList" aria-expanded="false">{translate key="plugins.themes.nusantaraReborn.article.viewAllReferences"} <span class="fa fa-arrow-right" aria-hidden="true"></span></button>
 				</section>
 			{/if}
+
+			{* 4. USAGE STATISTICS GRAPH & OTHER PLUGINS (via Templates::Article::Main in OJS 3.3) *}
+			{call_hook name="Templates::Article::Main"}
 
 			{assign var="hasBiographies" value=0}
 			{foreach from=$publication->getData('authors') item=author}
@@ -119,32 +144,60 @@
 		</div>
 
 		<aside class="entry_details nr_article_side">
+			{* TOP RIGHT BOX: Download PDF, View Online, Additional Galleys, Copy Link / Citation & Share *}
 			<div class="nr_box nr_side_actions">
 				{if $nrGalley}
-					<a class="nr_btn nr_btn_primary nr_download" href="{url page="article" op="download" path=$article->getBestId()|to_array:$nrGalley->getBestGalleyId()}">
-						<span class="fa fa-file-text-o" aria-hidden="true"></span>
-						<span>{if $nrGalley->isPdfGalley()}{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}{else}{$nrGalley->getGalleyLabel()|escape}{/if}</span>
+					<a class="nr_btn nr_btn_primary nr_download" href="{$nrGalleyDownloadUrl|escape}">
+						<span class="fa {if $nrGalley->isPdfGalley()}fa-file-pdf-o{else}fa-file-text-o{/if}" aria-hidden="true"></span>
+						<span>{if $nrGalley->isPdfGalley()}{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}{else}{$nrGalley->getGalleyLabel()|escape}{/if}{if $nrGalleySize} <small>({$nrGalleySize|escape})</small>{/if}</span>
 						<span class="fa fa-download" aria-hidden="true"></span>
 					</a>
-					<div class="nr_download_meta">{$nrGalley->getGalleyLabel()|escape}{if $nrGalleySize} ({$nrGalleySize|escape}){/if} · <a href="{url page="article" op="view" path=$article->getBestId()|to_array:$nrGalley->getBestGalleyId()}">{translate key="plugins.themes.nusantaraReborn.article.readOnline"}</a></div>
+					{if $nrGalleyViewUrl}
+						<a class="nr_btn nr_btn_dark nr_view_online" href="{$nrGalleyViewUrl|escape}">
+							<span class="fa fa-eye" aria-hidden="true"></span>
+							<span>{translate key="plugins.themes.nusantaraReborn.article.readOnline"}</span>
+						</a>
+					{/if}
+				{else}
+					<div class="nr_no_galley_notice">
+						<span class="fa fa-file-pdf-o" aria-hidden="true"></span>
+						<span>{translate key="plugins.themes.nusantaraReborn.article.pdfNotAvailable"}</span>
+					</div>
 				{/if}
+
+				{if $primaryGalleys|@count > 1}
+					<ul class="value galleys_links nr_more_galleys">
+						{foreach from=$primaryGalleys item=galley}
+							{if !$nrGalley || $galley->getId() != $nrGalley->getId()}
+								<li>{include file="frontend/objects/galley_link.tpl" parent=$article publication=$publication galley=$galley purchaseFee=$currentJournal->getData('purchaseArticleFee') purchaseCurrency=$currentJournal->getData('currency')}</li>
+							{/if}
+						{/foreach}
+					</ul>
+				{/if}
+
+				{capture assign="nrArticleUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
+				{capture assign="nrShareTitle"}{$publication->getLocalizedTitle()|strip_tags}{/capture}
 				<div class="nr_side_buttons">
 					{if $citation && $citationDownloads|@count}
 						<details class="nr_dropdown">
-							<summary class="nr_btn nr_btn_outline"><span class="fa fa-quote-left" aria-hidden="true"></span>{translate key="submission.howToCite.downloadCitation"}<span class="fa fa-angle-down" aria-hidden="true"></span></summary>
+							<summary class="nr_btn nr_btn_outline"><span class="fa fa-quote-left" aria-hidden="true"></span><span>{translate key="submission.howToCite.downloadCitation"}</span><span class="fa fa-angle-down" aria-hidden="true"></span></summary>
 							<ul>
 								{foreach from=$citationDownloads item="citationDownload"}
 									<li><a href="{url page="citationstylelanguage" op="download" path=$citationDownload.id params=$citationArgs}"><span class="fa fa-download" aria-hidden="true"></span>{$citationDownload.title|escape}</a></li>
 								{/foreach}
 							</ul>
 						</details>
+					{else}
+						<button type="button" class="nr_btn nr_btn_outline" data-nr-copy="{$nrArticleUrl|escape}">
+							<span class="fa fa-link" aria-hidden="true"></span>
+							<span>{translate key="plugins.themes.nusantaraReborn.article.copyLink"}</span>
+						</button>
 					{/if}
-					{capture assign="nrArticleUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
-					{capture assign="nrShareTitle"}{$publication->getLocalizedTitle()|strip_tags}{/capture}
 					<details class="nr_dropdown nr_share">
-						<summary class="nr_btn nr_btn_outline"><span class="fa fa-share-alt" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.share"}<span class="fa fa-angle-down" aria-hidden="true"></span></summary>
+						<summary class="nr_btn nr_btn_outline"><span class="fa fa-share-alt" aria-hidden="true"></span><span>{translate key="plugins.themes.nusantaraReborn.article.share"}</span><span class="fa fa-angle-down" aria-hidden="true"></span></summary>
 						<ul>
 							<li><button type="button" data-nr-copy="{$nrArticleUrl|escape}"><span class="fa fa-link" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.copyLink"}</button></li>
+							<li><a href="https://api.whatsapp.com/send?text={$nrShareTitle|escape:"url"}%20{$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-whatsapp" aria-hidden="true"></span>WhatsApp</a></li>
 							<li><a href="https://www.linkedin.com/sharing/share-offsite/?url={$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-linkedin" aria-hidden="true"></span>LinkedIn</a></li>
 							<li><a href="https://twitter.com/intent/tweet?url={$nrArticleUrl|escape:"url"}&amp;text={$nrShareTitle|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-twitter" aria-hidden="true"></span>X</a></li>
 							<li><a href="https://www.facebook.com/sharer/sharer.php?u={$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-facebook" aria-hidden="true"></span>Facebook</a></li>
@@ -154,6 +207,7 @@
 				</div>
 			</div>
 
+			{* SECOND RIGHT BOX: How to Cite (CSL in OJS 3.3) & Templates::Article::Details blocks *}
 			{if $citation}
 				<section class="nr_box item citation">
 					<h2 class="nr_title">{translate key="submission.howToCite"}</h2>
@@ -174,17 +228,19 @@
 				</section>
 			{/if}
 
+			{call_hook name="Templates::Article::Details"}
+
 			<section class="nr_box nr_article_info">
 				<h2 class="nr_title">{translate key="plugins.themes.nusantaraReborn.article.information"}</h2>
 				<dl class="nr_fact_list">
 					{if $section}<div><dt><span class="fa fa-book" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.type"}</dt><dd>{$section->getLocalizedTitle()|escape}</dd></div>{/if}
-					{if $issue}<div><dt><span class="fa fa-database" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.volumeIssuePages"}</dt><dd><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_tags}</a>{if $publication->getData('pages')}, {translate key="plugins.themes.nusantaraReborn.article.pagesShort" pages=$publication->getData('pages')}{/if}</dd></div>{/if}
+					{if $issue}<div><dt><span class="fa fa-database" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.volumeIssuePages"}</dt><dd><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_tags|escape}</a>{if $publication->getData('pages')}, {translate key="plugins.themes.nusantaraReborn.article.pagesShort" pages=$publication->getData('pages')|escape}{/if}</dd></div>{/if}
 					{if $publication->getData('datePublished')}
 						<div><dt><span class="fa fa-calendar" aria-hidden="true"></span>{translate key="submissions.published"}</dt><dd>
 							{if $firstPublication->getID() === $publication->getId()}{$firstPublication->getData('datePublished')|date_format:$dateFormatLong}{else}{translate key="submission.updatedOn" datePublished=$firstPublication->getData('datePublished')|date_format:$dateFormatShort dateUpdated=$publication->getData('datePublished')|date_format:$dateFormatShort}{/if}
 						</dd></div>
 					{/if}
-					{if $nrDoi}<div><dt><span class="nr_doi_icon" aria-hidden="true">doi</span>DOI</dt><dd><a href="https://doi.org/{$nrDoi|escape}">{$nrDoi|escape}</a></dd></div>{/if}
+					{if $nrDoi}<div><dt><span class="nr_doi_icon" aria-hidden="true">doi</span>DOI</dt><dd><a href="{$nrDoiUrl|escape}">{$nrDoi|escape}</a></dd></div>{/if}
 					<div><dt><span class="fa fa-eye" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.views"}</dt><dd>{$nrViews|escape}</dd></div>
 					<div><dt><span class="fa fa-download" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.downloads"}</dt><dd>{$nrDownloads|escape}</dd></div>
 					{foreach from=$pubIdPlugins item=pubIdPlugin}
@@ -246,8 +302,6 @@
 					{$nrLicenseTerms}
 				</section>
 			{/if}
-
-			{call_hook name="Templates::Article::Details"}
 		</aside>
 	</div>
 

@@ -83,3 +83,13 @@ Penghapusan variabel, aturan CSS, dan string yang tidak terpakai; tidak ada peru
 | Uji | Hasil | Catatan |
 |---|---|---|
 | Halaman publik sebelum/sesudah (1.0.4.0 → 1.0.5.0) | Lulus | 10 halaman × desktop/ponsel: HTTP 200, tanpa error konsol; HTML identik (kecuali token CSRF dan ID acak slider); screenshot identik kecuali selisih anti-aliasing |
+
+## Pembaruan 1.0.6.0 — 23 Desember 2026 (kesetaraan fitur beranda, Issue 2 kolom, PDF inline, dan SEO pengindeks)
+
+Kesetaraan fitur penuh pada OJS 3.3 (`3.3.0-23` / `3.3.0-24`): beranda 3 kolom dengan fallback proporsional 2 kolom, opsi 3–5 kartu *Latest Articles*, halaman *Issue* 2 kolom dengan statistik batch dari tabel `metrics` dan peta dunia SVG offline sebaran negara penulis, multi-galley, pembaca PDF inline (`pdfJsViewer`) di bawah abstrak, tombol aksi samping + *How to Cite*, serta pengayaan JSON-LD pengindeks ilmiah.
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build, kontras WCAG AA, sintaks PHP 8.2, dan audit locale | Lulus | `scripts/build.sh 33` sukses (`nusantaraReborn-1.0.6.0.tar.gz`); `php -l` bersih; 158 string `id_ID` & `en_US` sinkron tanpa kunci hilang/yatim |
+| Uji runtime Docker OJS `3.3.0-23` (semua rute publik) | Lulus | Beranda, Issue Terkini, Arsip, Detail Artikel (dengan PDF galley), Tentang, Dewan Redaksi, Pengumuman, Pencarian semuanya HTTP 200 dan 0 error/warning PHP |
+| Pembaca PDF inline, Peta Negara Penulis SVG, & JSON-LD SEO | Lulus | `iframe` PDF.js termuat *lazy* di bawah abstrak; peta dunia SVG & statistik terbitan tampil; JSON-LD `ScholarlyArticle` (termasuk `encoding` PDF OA), `PublicationIssue`, `CollectionPage`, dan `BreadcrumbList` valid dengan atribut `<time datetime>` strftime `%Y-%m-%d` |

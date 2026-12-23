@@ -55,6 +55,9 @@ msgstr "Unduh PDF"
 msgid "plugins.themes.nusantaraReborn.article.downloads"
 msgstr "Unduhan"
 
+msgid "plugins.themes.nusantaraReborn.article.fullScreen"
+msgstr "Layar Penuh"
+
 msgid "plugins.themes.nusantaraReborn.article.information"
 msgstr "Informasi Artikel"
 
@@ -70,8 +73,11 @@ msgstr "Lihat Arsip"
 msgid "plugins.themes.nusantaraReborn.article.pagesShort"
 msgstr "hlm. {$pages}"
 
+msgid "plugins.themes.nusantaraReborn.article.pdfNotAvailable"
+msgstr "Berkas PDF teks lengkap belum diunggah"
+
 msgid "plugins.themes.nusantaraReborn.article.readOnline"
-msgstr "Baca daring"
+msgstr "Lihat Daring"
 
 msgid "plugins.themes.nusantaraReborn.article.received"
 msgstr "Dikirim"

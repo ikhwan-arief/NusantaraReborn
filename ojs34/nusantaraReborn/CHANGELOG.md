@@ -1,5 +1,24 @@
 # Changelog — NusantaraReborn (OJS 3.4 track)
 
+## 3.0.4.0 — 2026-12-23
+
+Feature parity with the OJS 3.5 2.0.5.0 release: 3-column homepage showcase, configurable Latest Articles count, 2-column Issue Table of Contents with batched statistics and offline author-country choropleth map, multi-format galleys, inline article PDF viewer, and scholarly SEO / indexer metadata enhancements.
+
+- **Homepage (`indexJournal.tpl`):**
+  - Combined *Current Issue*, *Editor-in-Chief*, and *Announcements* into a balanced 3-column showcase row with proportional 2-column and 1-column side-by-side cover fallback (`.nr_current_issue_card`).
+  - Added `latestArticlesCount` theme setting (**3, 4, or 5** cards on desktop, default: `3`).
+  - Kept homepage *Latest Articles* cards clean without per-author country flags while marking the corresponding author (`*`) with a legend, and arranged full-width sidebar custom blocks in a dynamic 1-to-4 column grid above the footer.
+- **Issue Table of Contents (`issue.tpl`, `issue_toc.tpl`, `article_summary.tpl`):**
+  - Redesigned as a 2-column layout: article cards on the left with numbered author affiliations, country flags, corresponding-author markers (`*`), all primary/remote galley formats (`PDF`, `HTML`, `EPUB`, `XML/JATS`, `DOCX`, `Audio/Video`, `Remote URL`), clickable DOI, and batched *Views* and *Downloads* pills (`Services::get('publicationStats')` single aggregated query, zero N+1 overhead).
+  - Right sidebar displays a proportional issue cover card, *Issue Statistics* 2×2 summary box (Articles, Authors, Views, Downloads), and an offline Robinson-projection *Author Countries* SVG choropleth map with country-flag tallies.
+  - Added `showIssueAuthorAffiliations`, `showIssueArticleStats`, and `showIssueSidebarStatsMap` theme settings (all default to *Show*).
+- **Article Landing Page (`article_details.tpl`):**
+  - Embedded OJS's native `pdfJsViewer` inline directly below *Abstract* and *Keywords* (`loading="lazy"`), followed by *References* and the *Downloads* usage statistics chart (`displayStats`).
+  - Redesigned `.nr_side_actions` with **Download PDF** (with file size), **View Online**, additional galleys, fallback notice when no galley is uploaded yet, **Copy link**, and **Share** (with WhatsApp), and moved *How to Cite* (`Templates::Article::Details`) directly below `.nr_side_actions`.
+  - Respected OJS author role `showTitle` setting on author lists.
+- **SEO, Scholarly Indexers & Load Performance:**
+  - Enriched `ScholarlyArticle` JSON-LD (`isAccessibleForFree`, `articleSection`, `pageStart`/`pageEnd`, open-access PDF `MediaObject` `encoding`, image fallback, `<link rel="license">`), added `PublicationIssue`, `CollectionPage`, and `BreadcrumbList` JSON-LD, semantic `<time datetime="YYYY-MM-DD">` dates, safe `HTMLPurifier` cache path check, `{$num}` plural-safe settings status placeholder, and automatic `filemtime` asset cache-busting (`?v=`).
+
 ## 3.0.3.0 — 2026-11-20
 
 Clean-up release; no visible change on public pages.

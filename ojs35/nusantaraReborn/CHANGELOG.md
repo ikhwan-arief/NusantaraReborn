@@ -1,5 +1,21 @@
 # Changelog — NusantaraReborn (OJS 3.5 track)
 
+## 2.0.5.0 — 2026-12-23
+
+Inline article PDF viewer, streamlined article action box, proportional 2-column homepage showcase fallback, and scholarly SEO / indexer metadata enhancements.
+
+- **Article Landing Page (`article_details.tpl`):**
+  - Embedded OJS's native `pdfJsViewer` inline directly below *Abstract* and *Keywords* (lazy-loaded `<iframe loading="lazy">` with fixed aspect container to prevent layout shift, plus *Full Screen* and *Download PDF* toolbar buttons), followed in reading order by *References* and the *Downloads* usage statistics chart (`displayStats`).
+  - Redesigned the top-right sidebar action box (`.nr_side_actions`) with full-width **Download PDF** (including file size), **View Online**, additional galley links, a clean fallback notice when full-text PDF has not been uploaded yet, **Copy link**, and **Share** (including WhatsApp, LinkedIn, X, Facebook, and Email).
+  - Positioned the *How to Cite* block (`Templates::Article::Details`) directly below the primary action box for immediate citation access.
+- **Homepage Showcase Grid (`indexJournal.tpl`, `nusantara.css`):**
+  - Refined 2-column and 1-column fallback proportions when *Announcements* or *Editor-in-Chief* is disabled: *Current Issue* automatically switches to a horizontal side-by-side cover + metadata card (`.nr_current_issue_card`) with a balanced `0.95fr : 1.05fr` split so no empty horizontal whitespace remains.
+- **SEO, Scholarly Indexers & Load Performance:**
+  - Preserved all OJS core `GoogleScholarPlugin` (`citation_*`) and `DublinCoreMetaPlugin` (`DC.*`) tags untouched while enriching Schema.org JSON-LD:
+    - `ScholarlyArticle`: added `isAccessibleForFree`, `articleSection`, structured `pageStart` and `pageEnd`, machine-discoverable open-access PDF `encoding` (`MediaObject` with `application/pdf` `contentUrl`), image fallback chain (article cover → issue cover → journal logo), and `<link rel="license">` plus `article:published_time` / `article:section` Open Graph properties.
+    - Added `PublicationIssue` JSON-LD and `<meta name="description">` fallback on issue pages (`issue/view` and `issue/current`), `CollectionPage` JSON-LD and pagination-aware canonical URLs on `issue/archive`, and `BreadcrumbList` JSON-LD across article, issue, and archive pages.
+  - Added machine-readable `<time datetime="YYYY-MM-DD">` elements on publication and editorial dates, kept `world-iso2.json` memoized and loaded strictly on issue pages when enabled, and maintained zero external requests in default `system` font mode.
+
 ## 2.0.4.0 — 2026-12-23
 
 Homepage layout refinement, 2-column Issue Table of Contents with statistics and offline author-country choropleth map, multi-format galley support, and masthead enhancements.

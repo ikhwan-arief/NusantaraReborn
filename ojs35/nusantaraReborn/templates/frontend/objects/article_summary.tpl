@@ -88,7 +88,7 @@
 
 				{if $showDatePublished && $submissionDatePublished}
 					<div class="published nr_toc_published">
-						{translate key="submissions.published"}: {$submissionDatePublished|date_format:$dateFormatShort}
+						{translate key="submissions.published"}: <time datetime="{$submissionDatePublished|date_format:"Y-m-d"}">{$submissionDatePublished|date_format:$dateFormatShort}</time>
 					</div>
 				{/if}
 			</div>

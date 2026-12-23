@@ -1,8 +1,8 @@
 {**
  * NusantaraReborn theme for OJS 3.5 — article landing page. Built from the OJS 3.5 article_details.tpl:
- * every core hook, the usage statistics chart, data availability, author affiliations with ROR and
- * ORCID verification remain OJS-rendered. The Citation Style Language block is inserted by its plugin
- * through Templates::Article::Details (never duplicated here).
+ * every core hook, inline PDF.js viewer (when a PDF galley exists), the usage statistics chart, data availability,
+ * author affiliations with ROR and ORCID verification remain OJS-rendered. The Citation Style Language block is
+ * inserted by its plugin through Templates::Article::Details directly below the primary action box (never duplicated).
  * Developed by Ikhwan Arief (ikhwan[at]unand.ac.id).
  * Copyright (c) 2026 Ikhwan Arief. Copyright held by the application developer.
  * Derived from templates/frontend/objects/article_details.tpl:
@@ -48,10 +48,10 @@
 
 			{if $nrDates}
 				<dl class="nr_dates">
-					{if $nrDates.received}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.received"}</dt><dd>{$nrDates.received|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.revised}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.revised"}</dt><dd>{$nrDates.revised|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.accepted}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.accepted"}</dt><dd>{$nrDates.accepted|date_format:$dateFormatLong}</dd></div>{/if}
-					{if $nrDates.published}<div><dt>{translate key="submissions.published"}</dt><dd>{$nrDates.published|date_format:$dateFormatLong}</dd></div>{/if}
+					{if $nrDates.received}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.received"}</dt><dd><time datetime="{$nrDates.received|date_format:"Y-m-d"}">{$nrDates.received|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.revised}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.revised"}</dt><dd><time datetime="{$nrDates.revised|date_format:"Y-m-d"}">{$nrDates.revised|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.accepted}<div><dt>{translate key="plugins.themes.nusantaraReborn.article.accepted"}</dt><dd><time datetime="{$nrDates.accepted|date_format:"Y-m-d"}">{$nrDates.accepted|date_format:$dateFormatLong}</time></dd></div>{/if}
+					{if $nrDates.published}<div><dt>{translate key="submissions.published"}</dt><dd><time datetime="{$nrDates.published|date_format:"Y-m-d"}">{$nrDates.published|date_format:$dateFormatLong}</time></dd></div>{/if}
 				</dl>
 			{/if}
 
@@ -59,6 +59,7 @@
 				<div class="item doi nr_doi_line"><span class="nr_doi_icon" aria-hidden="true">doi</span><a href="{$nrDoiUrl|escape}">{$nrDoiUrl|escape}</a></div>
 			{/if}
 
+			{* 1. ABSTRACT (+ Keywords inside/under Abstract before Full-Text PDF) *}
 			{if $publication->getLocalizedData('abstract')}
 				<section class="item abstract nr_box">
 					<h2 class="label nr_title">{translate key="article.abstract"}</h2>
@@ -73,21 +74,33 @@
 				</section>
 			{/if}
 
-			{call_hook name="Templates::Article::Main"}
-
-			{if $activeTheme && $activeTheme->getOption('displayStats') != 'none'}
-				{$activeTheme->displayUsageStatsGraph($article->getId())}
-				<section class="item downloads_chart nr_box nr_stats_chart">
-					<h2 class="label nr_title">{translate key="plugins.themes.default.displayStats.downloads"}</h2>
-					<div class="value">
-						<canvas class="usageStatsGraph" data-object-type="Submission" data-object-id="{$article->getId()|escape}"></canvas>
-						<div class="usageStatsUnavailable" data-object-type="Submission" data-object-id="{$article->getId()|escape}">
-							{translate key="plugins.themes.default.displayStats.noStats"}
+			{* 2. INLINE PDF GALLEY VIEWER (OJS PDF.js viewer) *}
+			{if $nrPdfEmbedUrl}
+				<section class="item nr_inline_pdf" id="nrInlinePdf">
+					<div class="nr_section_head nr_inline_pdf_head">
+						<h2 class="label nr_title">{$nrPdfGalley->getGalleyLabel()|escape}</h2>
+						<div class="nr_inline_pdf_tools">
+							{if $nrPdfViewUrl}
+								<a class="nr_btn nr_btn_outline nr_btn_small" href="{$nrPdfViewUrl|escape}" target="_blank" rel="noopener">
+									<span class="fa fa-arrows-alt" aria-hidden="true"></span>
+									<span>{translate key="plugins.themes.nusantaraReborn.article.fullScreen"}</span>
+								</a>
+							{/if}
+							{if $nrPdfDownloadUrl}
+								<a class="nr_btn nr_btn_primary nr_btn_small" href="{$nrPdfDownloadUrl|escape}">
+									<span class="fa fa-download" aria-hidden="true"></span>
+									<span>{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}</span>
+								</a>
+							{/if}
 						</div>
+					</div>
+					<div class="nr_inline_pdf_frame">
+						<iframe src="{$nrPdfEmbedUrl|escape}" title="{$nrPdfGalley->getGalleyLabel()|escape}: {$publication->getLocalizedTitle()|strip_tags|escape}" loading="lazy" allow="fullscreen" webkitallowfullscreen="webkitallowfullscreen"></iframe>
 					</div>
 				</section>
 			{/if}
 
+			{* 3. REFERENCES *}
 			{if count($parsedCitations) || (string) $publication->getData('citationsRaw')}
 				<section class="item references nr_references" id="nrReferences">
 					<div class="nr_section_head">
@@ -108,6 +121,22 @@
 					<button type="button" class="nr_link_button nr_references_more" data-nr-references-toggle aria-controls="nrReferenceList" aria-expanded="false">{translate key="plugins.themes.nusantaraReborn.article.viewAllReferences"} <span class="fa fa-arrow-right" aria-hidden="true"></span></button>
 				</section>
 			{/if}
+
+			{* 4. USAGE STATISTICS GRAPH (Downloads chart when enabled in Theme Settings) *}
+			{if $activeTheme && $activeTheme->getOption('displayStats') != 'none'}
+				{$activeTheme->displayUsageStatsGraph($article->getId())}
+				<section class="item downloads_chart nr_box nr_stats_chart">
+					<h2 class="label nr_title">{translate key="plugins.themes.default.displayStats.downloads"}</h2>
+					<div class="value">
+						<canvas class="usageStatsGraph" data-object-type="Submission" data-object-id="{$article->getId()|escape}"></canvas>
+						<div class="usageStatsUnavailable" data-object-type="Submission" data-object-id="{$article->getId()|escape}">
+							{translate key="plugins.themes.default.displayStats.noStats"}
+						</div>
+					</div>
+				</section>
+			{/if}
+
+			{call_hook name="Templates::Article::Main"}
 
 			{if $publication->getLocalizedData('dataAvailability')}
 				<section class="item dataAvailability nr_data_availability" id="data-availability-statement">
@@ -136,15 +165,27 @@
 		</div>
 
 		<aside class="entry_details nr_article_side">
+			{* TOP RIGHT BOX: Download PDF, View Online, Additional Galleys, Print & Share *}
 			<div class="nr_box nr_side_actions">
 				{if $nrGalley}
-					<a class="nr_btn nr_btn_primary nr_download" href="{url page="article" op="download" path=$article->getBestId()|to_array:$nrGalley->getBestGalleyId()}">
-						<span class="fa fa-file-text-o" aria-hidden="true"></span>
-						<span>{if $nrGalley->isPdfGalley()}{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}{else}{$nrGalley->getGalleyLabel()|escape}{/if}</span>
+					<a class="nr_btn nr_btn_primary nr_download" href="{$nrGalleyDownloadUrl|escape}">
+						<span class="fa {if $nrGalley->isPdfGalley()}fa-file-pdf-o{else}fa-file-text-o{/if}" aria-hidden="true"></span>
+						<span>{if $nrGalley->isPdfGalley()}{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}{else}{$nrGalley->getGalleyLabel()|escape}{/if}{if $nrGalleySize} <small>({$nrGalleySize|escape})</small>{/if}</span>
 						<span class="fa fa-download" aria-hidden="true"></span>
 					</a>
-					<div class="nr_download_meta">{$nrGalley->getGalleyLabel()|escape}{if $nrGalleySize} ({$nrGalleySize|escape}){/if} · <a href="{url page="article" op="view" path=$article->getBestId()|to_array:$nrGalley->getBestGalleyId()}">{translate key="plugins.themes.nusantaraReborn.article.readOnline"}</a></div>
+					{if $nrGalleyViewUrl}
+						<a class="nr_btn nr_btn_dark nr_view_online" href="{$nrGalleyViewUrl|escape}">
+							<span class="fa fa-eye" aria-hidden="true"></span>
+							<span>{translate key="plugins.themes.nusantaraReborn.article.readOnline"}</span>
+						</a>
+					{/if}
+				{else}
+					<div class="nr_no_galley_notice">
+						<span class="fa fa-file-pdf-o" aria-hidden="true"></span>
+						<span>{translate key="plugins.themes.nusantaraReborn.article.pdfNotAvailable"}</span>
+					</div>
 				{/if}
+
 				{if $primaryGalleys|@count > 1}
 					<ul class="value galleys_links nr_more_galleys">
 						{foreach from=$primaryGalleys item=galley}
@@ -154,13 +195,19 @@
 						{/foreach}
 					</ul>
 				{/if}
-				<div class="nr_side_buttons is-single">
-					{capture assign="nrArticleUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
-					{capture assign="nrShareTitle"}{$publication->getLocalizedTitle()|strip_tags}{/capture}
+
+				{capture assign="nrArticleUrl"}{url page="article" op="view" path=$article->getBestId()}{/capture}
+				{capture assign="nrShareTitle"}{$publication->getLocalizedTitle()|strip_tags}{/capture}
+				<div class="nr_side_buttons">
+					<button type="button" class="nr_btn nr_btn_outline" data-nr-copy="{$nrArticleUrl|escape}">
+						<span class="fa fa-link" aria-hidden="true"></span>
+						<span>{translate key="plugins.themes.nusantaraReborn.article.copyLink"}</span>
+					</button>
 					<details class="nr_dropdown nr_share">
-						<summary class="nr_btn nr_btn_outline"><span class="fa fa-share-alt" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.share"}<span class="fa fa-angle-down" aria-hidden="true"></span></summary>
+						<summary class="nr_btn nr_btn_outline"><span class="fa fa-share-alt" aria-hidden="true"></span><span>{translate key="plugins.themes.nusantaraReborn.article.share"}</span><span class="fa fa-angle-down" aria-hidden="true"></span></summary>
 						<ul>
 							<li><button type="button" data-nr-copy="{$nrArticleUrl|escape}"><span class="fa fa-link" aria-hidden="true"></span>{translate key="plugins.themes.nusantaraReborn.article.copyLink"}</button></li>
+							<li><a href="https://api.whatsapp.com/send?text={$nrShareTitle|escape:"url"}%20{$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-whatsapp" aria-hidden="true"></span>WhatsApp</a></li>
 							<li><a href="https://www.linkedin.com/sharing/share-offsite/?url={$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-linkedin" aria-hidden="true"></span>LinkedIn</a></li>
 							<li><a href="https://twitter.com/intent/tweet?url={$nrArticleUrl|escape:"url"}&amp;text={$nrShareTitle|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-twitter" aria-hidden="true"></span>X</a></li>
 							<li><a href="https://www.facebook.com/sharer/sharer.php?u={$nrArticleUrl|escape:"url"}" target="_blank" rel="noopener"><span class="fa fa-facebook" aria-hidden="true"></span>Facebook</a></li>
@@ -169,6 +216,9 @@
 					</details>
 				</div>
 			</div>
+
+			{* SECOND RIGHT BOX: How to Cite (CSL plugin) & other Templates::Article::Details blocks *}
+			{call_hook name="Templates::Article::Details"}
 
 			<section class="nr_box nr_article_info">
 				<h2 class="nr_title">{translate key="plugins.themes.nusantaraReborn.article.information"}</h2>
@@ -242,8 +292,6 @@
 					{$nrLicenseTerms}
 				</section>
 			{/if}
-
-			{call_hook name="Templates::Article::Details"}
 		</aside>
 	</div>
 

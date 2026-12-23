@@ -1,5 +1,5 @@
 /**
- * NusantaraReborn — progressive enhancements (OJS 3.3 and 3.5 packages).
+ * NusantaraReborn — progressive enhancements (OJS 3.3, 3.4 and 3.5 packages).
  * Developed by Ikhwan Arief (ikhwan[at]unand.ac.id).
  * Copyright (c) 2026 Ikhwan Arief. Copyright held by the application developer.
  * Code license: GPL-3.0-or-later.

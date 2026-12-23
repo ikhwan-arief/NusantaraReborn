@@ -100,3 +100,13 @@ Pembaruan fitur dan tata letak OJS 3.5: baris 3 kolom di beranda, opsi 3–5 kar
 | Beranda (3 kolom showcase + 4/5 kartu Latest Articles) | Lulus | *Current Issue*, *Editor-in-Chief*, dan *Announcements* sejajar proporsional; kartu *Latest Articles* menampilkan penanda penulis korespondensi (`*`) tanpa bendera negara |
 | Halaman Issue 2 kolom, statistik batch, dan peta negara | Lulus | Daftar artikel di kiri (afiliasi bernomor + bendera + multi-galley + *Views/Downloads*); sampul proporsional, *Issue Statistics*, dan peta dunia SVG offline + rincian bendera di kanan; seluruh opsi Show/Hide di backend berfungsi |
 | Masthead, halaman kebijakan (`HTMLPurifier`), Arsip, Artikel, Pencarian | Lulus | Semua rute HTTP 200; 0 error/warning PHP dari theme |
+
+## Pembaruan 2.0.5.0 — 23 Desember 2026 (pembaca PDF inline, panel aksi artikel, proporsi 2 kolom beranda, dan SEO pengindeks)
+
+Penyempurnaan halaman artikel (pembaca PDF.js inline di bawah abstrak, urutan Abstrak → PDF → Referensi → Grafik Unduhan, kotak aksi samping dengan *Download PDF*, *View Online*, *Copy link*, *Share* + *How to Cite* tepat di bawahnya), proporsi 2 kolom beranda saat salah satu blok nonaktif, serta pengayaan metadata JSON-LD pengindeks ilmiah.
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build, kontras WCAG AA, sintaks PHP 8.3, dan audit locale | Lulus | `scripts/build.sh 35` sukses (`nusantaraReborn-2.0.5.0.tar.gz`); `php -l` bersih; 153 string `id` & `en` sinkron |
+| Uji runtime Docker OJS `3.5.0-7` (artikel dengan & tanpa PDF galley) | Lulus | Artikel dengan PDF menampilkan pembaca PDF.js inline (`loading="lazy"`) & tombol *Download PDF* + *View Online*; artikel tanpa PDF menampilkan pemberitahuan bersih tanpa iframe rusak; seluruh rute HTTP 200 dan 0 error PHP |
+| Kompatibilitas Pengindeks (`citation_*`, `DC.*`) & JSON-LD Schema.org | Lulus | Seluruh tag Google Scholar & Dublin Core utuh; JSON-LD `ScholarlyArticle` menyertakan `encoding` PDF akses terbuka, `isAccessibleForFree`, `pageStart`/`pageEnd`, ditambah `PublicationIssue`, `CollectionPage`, dan `BreadcrumbList` |

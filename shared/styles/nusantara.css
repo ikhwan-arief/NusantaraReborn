@@ -596,13 +596,19 @@ body.nr_theme .nr_page_banner__crumbs .separator::before { color: #fff; }
 .nr_features li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 2px 12px; color: var(--nr-muted); font-size: .9rem; line-height: 1.35; text-align: center; }
 .nr_features li + li { border-left: 1px solid var(--nr-border); }
 .nr_features .fa { color: var(--nr-accent-bright); font-size: 2.2rem; line-height: 1; }
-.nr_current_grid { display: grid; grid-template-columns: 180px minmax(0, 1fr) minmax(0, 380px); gap: 28px; align-items: start; }
 .nr_current_showcase { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-.nr_current_showcase.is-cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.nr_current_showcase.is-cols-2.has-issue { grid-template-columns: 230px minmax(0, 1fr); }
+.nr_current_showcase.is-cols-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
+.nr_current_showcase.is-cols-2.has-issue { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 .nr_current_showcase.is-cols-3 { grid-template-columns: 230px minmax(0, 1fr) minmax(0, 1.15fr); }
 .nr_current_col { min-width: 0; }
 .nr_current_col + .nr_current_col { padding-left: 26px; border-left: 1px solid var(--nr-border); }
+.nr_current_showcase.is-cols-2 .nr_current_col + .nr_current_col { padding-left: 36px; }
+.nr_current_issue_card { display: block; }
+.nr_current_showcase.is-cols-1.has-issue .nr_current_issue_card,
+.nr_current_showcase.is-cols-2.has-issue .nr_current_issue_card { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 22px; align-items: start; }
+.nr_current_showcase.is-cols-1.has-issue .nr_current_body h3,
+.nr_current_showcase.is-cols-2.has-issue .nr_current_body h3 { margin-top: 2px; }
+.nr_current_showcase.is-cols-2 .nr_editor_text { max-width: 560px; }
 .nr_current_cover { display: inline-block; line-height: 0; }
 .nr_current_cover img { display: block; width: 180px; aspect-ratio: .73; object-fit: cover; border-radius: 3px; box-shadow: 0 8px 22px rgba(0,0,0,.18); }
 body.nr_theme .nr_current_body h3 { margin: 12px 0 4px; font-family: var(--nr-font-serif); font-size: 1.45rem; line-height: 1.25; }
@@ -610,11 +616,6 @@ body.nr_theme .nr_current_body h3 a { color: var(--nr-ink); text-decoration: non
 .nr_current_date { color: var(--nr-muted); font-size: .95rem; margin-bottom: 12px; }
 .nr_current_description { margin-bottom: 16px; color: var(--nr-muted); font-size: .92rem; line-height: 1.5; }
 .nr_current_description p { margin: 0; }
-body.nr_theme .nr_in_issue h3 { margin: 0 0 6px; font-family: var(--nr-font-serif); font-size: 1.2rem; }
-.nr_in_issue ul { margin: 0; padding: 0; list-style: none; }
-.nr_in_issue li + li { border-top: 1px solid var(--nr-box-line); }
-body.nr_theme .nr_in_issue a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; color: var(--nr-text); font-size: .9rem; line-height: 1.35; text-decoration: none; }
-body.nr_theme .nr_in_issue a:hover { color: var(--nr-primary); }
 
 /* Article cards (Latest Articles, Related Articles) */
 .nr_cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
@@ -645,9 +646,6 @@ body.nr_theme .nr_card_title a:hover { color: var(--nr-primary); text-decoration
 body.nr_theme .nr_card_doi { display: inline-flex; align-items: center; gap: 7px; color: var(--nr-text); font-size: .8rem; text-decoration: none; }
 
 /* Announcements + Editor in Chief */
-.nr_home_bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; }
-.nr_home_bottom.is-single { grid-template-columns: minmax(0, 1fr); }
-.nr_home_bottom:not(.is-single) .nr_editor { padding-left: 44px; border-left: 1px solid var(--nr-border); }
 body.nr_theme .nr_feature_announcement { display: grid; grid-template-columns: 36px minmax(0, 1fr) 30px; gap: 14px; align-items: center; margin-bottom: 8px; color: var(--nr-text); text-decoration: none; }
 .nr_feature_announcement > .fa-bullhorn { color: var(--nr-accent-bright); font-size: 1.75rem; }
 .nr_feature_copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -695,8 +693,14 @@ body.nr_theme .nr_article .nr_article_main .label.nr_title { display: block; mar
 body.nr_theme .nr_article .nr_article_side .nr_title { font-size: 1.3rem; }
 .nr_article .abstract .value { color: var(--nr-text); font-size: 1rem; line-height: 1.65; }
 .nr_article .abstract .value p { margin: 0 0 10px; }
-.nr_article .keywords { margin-bottom: 20px !important; }
+.nr_article .keywords { margin-bottom: 22px !important; }
 .nr_article .keywords .value { margin: 0; padding-left: 16px; color: var(--nr-text); }
+.nr_inline_pdf { margin-bottom: 24px !important; padding: 16px 20px !important; border: 1px solid var(--nr-border) !important; border-radius: 6px; background: var(--nr-card); }
+.nr_inline_pdf_head { align-items: center; margin-bottom: 12px; }
+body.nr_theme .nr_article .nr_inline_pdf_head .label.nr_title { margin-bottom: 0; }
+.nr_inline_pdf_tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nr_inline_pdf_frame { overflow: hidden; border: 1px solid var(--nr-border); border-radius: 4px; background: #525659; }
+.nr_inline_pdf_frame iframe { display: block; width: 100%; height: 760px; border: 0; }
 .nr_references { margin-bottom: 24px !important; padding: 16px 20px !important; border: 1px solid var(--nr-border) !important; border-radius: 6px; }
 .nr_reference_list { margin: 0; padding-left: 22px; color: var(--nr-text); font-size: .9rem; line-height: 1.5; }
 .nr_reference_list li { margin-bottom: 8px; overflow-wrap: anywhere; }
@@ -709,10 +713,14 @@ body.nr_theme .nr_article .nr_article_side .nr_title { font-size: 1.3rem; }
 .nr_theme .nr_article .entry_details .item { margin: 0; padding: 18px 22px; border: 0; }
 .nr_theme .nr_article .entry_details .item .label { margin: 0; }
 .nr_article_side .nr_title { font-size: 1.3rem; }
-body.nr_theme .nr_download { width: 100%; min-height: 50px; justify-content: space-between; font-size: 1.05rem; }
-.nr_download_meta { margin: 8px 0 12px; color: var(--nr-muted); font-size: .82rem; text-align: center; }
+.nr_side_actions { display: grid; gap: 8px; }
+body.nr_theme .nr_download { width: 100%; min-height: 46px; justify-content: space-between; font-size: .96rem; }
+.nr_download small { font-weight: 500; opacity: .9; }
+body.nr_theme .nr_view_online { width: 100%; min-height: 42px; justify-content: center; font-size: .9rem; }
+.nr_no_galley_notice { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 12px; border: 1px dashed var(--nr-border); border-radius: 4px; background: var(--nr-card); color: var(--nr-muted); font-size: .84rem; font-weight: 600; text-align: center; }
+.nr_no_galley_notice .fa { color: var(--nr-accent-bright); font-size: .95rem; }
 .nr_side_buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.nr_side_buttons .nr_btn { width: 100%; padding: 6px 8px; font-size: .8rem; gap: 6px; white-space: nowrap; }
+.nr_side_buttons .nr_btn { width: 100%; min-height: 40px; padding: 6px 10px; font-size: .82rem; gap: 6px; white-space: nowrap; }
 .nr_dropdown { position: relative; }
 .nr_dropdown > summary { list-style: none; cursor: pointer; }
 .nr_dropdown > summary::-webkit-details-marker { display: none; }
@@ -979,13 +987,11 @@ body.nr_theme .nr_footer a:hover { text-decoration: underline; }
 
 /* ---------- Responsive (v1.2 pages) ---------- */
 @media (max-width: 1200px) {
-    .nr_current_grid { grid-template-columns: 160px minmax(0, 1fr); }
     .nr_current_showcase.is-cols-3 { grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.05fr); gap: 20px; }
     .nr_current_col + .nr_current_col { padding-left: 20px; }
     .nr_current_cover img { width: 160px; }
     .nr_editor_profile { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
     .nr_editor_photo { width: 96px; height: 122px; }
-    .nr_in_issue { grid-column: 1 / -1; }
     .nr_cards.nr_cards--cols-4,
     .nr_cards.nr_cards--cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .nr_article_grid,
@@ -994,7 +1000,6 @@ body.nr_theme .nr_footer a:hover { text-decoration: underline; }
 @media (max-width: 991.98px) {
     .nr_header_submit { display: none !important; }
     .nr_home_intro,
-    .nr_home_bottom,
     .nr_article_grid,
     .nr_issue_layout,
     .nr_policy_layout,
@@ -1003,7 +1008,6 @@ body.nr_theme .nr_footer a:hover { text-decoration: underline; }
     .nr_current_showcase.is-cols-2,
     .nr_current_showcase.is-cols-2.has-issue,
     .nr_current_showcase.is-cols-3 { grid-template-columns: minmax(0, 1fr); }
-    .nr_home_bottom:not(.is-single) .nr_editor { margin-top: 26px; padding: 26px 0 0; border-left: 0; border-top: 1px solid var(--nr-border); }
     .nr_current_col + .nr_current_col { padding-left: 0; padding-top: 22px; border-left: 0; border-top: 1px solid var(--nr-border); }
     .nr_cards, .nr_cards.nr_cards--cols-4, .nr_cards.nr_cards--cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .nr_policy_nav { position: static; }
@@ -1015,12 +1019,16 @@ body.nr_theme .nr_footer a:hover { text-decoration: underline; }
     body.nr_theme .nr_title { font-size: 1.35rem; }
     .nr_features { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
     .nr_features li:nth-child(odd) { border-left: 0; }
-    .nr_current_grid { grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
     .nr_current_cover img { width: 110px; }
     .nr_current_showcase .nr_current_cover img { width: 150px; }
+    .nr_current_showcase.is-cols-1.has-issue .nr_current_issue_card,
+    .nr_current_showcase.is-cols-2.has-issue .nr_current_issue_card { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; }
+    .nr_current_showcase.is-cols-1.has-issue .nr_current_cover img,
+    .nr_current_showcase.is-cols-2.has-issue .nr_current_cover img { width: 120px; }
     .nr_cards, .nr_cards.nr_cards--cols-4, .nr_cards.nr_cards--cols-5 { grid-template-columns: minmax(0, 1fr); }
     .nr_dates { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
     .nr_dates > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .nr_inline_pdf_frame iframe { height: 520px; }
     .nr_archive_tools { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .nr_archive_tool, .nr_archive_tool + .nr_archive_tool { padding: 0; border-left: 0; }
     .nr_theme .nr_issue_toc .nr_issue_side_cover img { max-width: 180px; }

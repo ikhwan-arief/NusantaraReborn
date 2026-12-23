@@ -29,7 +29,7 @@
         <div class="nr_card_meta">
             {if $nrCardIssue}<span>{$nrCardIssue->getIssueIdentification()|strip_tags}</span>{/if}
             {if $nrCardPublication->getData('pages')}<span>{translate key="plugins.themes.nusantaraReborn.article.pagesShort" pages=$nrCardPublication->getData('pages')}</span>{/if}
-            {if $nrCardFull && $nrCardPublication->getData('datePublished')}<span>{translate key="submissions.published"}: {$nrCardPublication->getData('datePublished')|date_format:$dateFormatLong}</span>{/if}
+            {if $nrCardFull && $nrCardPublication->getData('datePublished')}<span>{translate key="submissions.published"}: <time datetime="{$nrCardPublication->getData('datePublished')|date_format:"Y-m-d"}">{$nrCardPublication->getData('datePublished')|date_format:$dateFormatLong}</time></span>{/if}
         </div>
         {if ($nrItem.galleys && $nrItem.galleys|@count) || ($nrCardFull && $nrItem.doi)}
             <div class="nr_card_actions">

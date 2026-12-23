@@ -81,7 +81,7 @@
 						<div class="published nr_issue_published">
 							<span class="fa fa-calendar" aria-hidden="true"></span>
 							<span class="label">{translate key="submissions.published"}:</span>
-							<span class="value">{$issue->getDatePublished()|date_format:$dateFormatLong}</span>
+							<span class="value"><time datetime="{$issue->getDatePublished()|date_format:"Y-m-d"}">{$issue->getDatePublished()|date_format:$dateFormatLong}</time></span>
 						</div>
 					{/if}
 

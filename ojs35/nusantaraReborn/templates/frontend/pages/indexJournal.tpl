@@ -113,15 +113,17 @@
 					{if $issue}
 						<div class="nr_current_col nr_current_issue">
 							<h2 class="nr_title">{translate key="journal.currentIssue"}</h2>
-							{assign var=currentIssueCover value=$issue->getLocalizedCoverImageUrl()}
-							<a class="nr_current_cover" href="{url page="issue" op="view" path=$issue->getBestIssueId()}" tabindex="-1" aria-hidden="true">
-								<img src="{if $currentIssueCover}{$currentIssueCover|escape}{else}{$nrDefaultCoverUrl|escape}{/if}" alt="" loading="lazy" decoding="async">
-							</a>
-							<div class="nr_current_body">
-								<h3><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_unsafe_html}</a></h3>
-								{if $issue->getDatePublished()}<div class="nr_current_date">{translate key="submissions.published"}: {$issue->getDatePublished()|date_format:$dateFormatLong}</div>{/if}
-								{if $issue->getLocalizedDescription()}<div class="nr_current_description">{$issue->getLocalizedDescription()|strip_unsafe_html}</div>{/if}
-								<a class="nr_btn nr_btn_dark" href="{url page="issue" op="current"}">{translate key="plugins.themes.nusantaraReborn.home.viewCurrentIssue"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+							<div class="nr_current_issue_card">
+								{assign var=currentIssueCover value=$issue->getLocalizedCoverImageUrl()}
+								<a class="nr_current_cover" href="{url page="issue" op="view" path=$issue->getBestIssueId()}" tabindex="-1" aria-hidden="true">
+									<img src="{if $currentIssueCover}{$currentIssueCover|escape}{else}{$nrDefaultCoverUrl|escape}{/if}" alt="" loading="lazy" decoding="async">
+								</a>
+								<div class="nr_current_body">
+									<h3><a href="{url page="issue" op="view" path=$issue->getBestIssueId()}">{$issue->getIssueIdentification()|strip_unsafe_html}</a></h3>
+									{if $issue->getDatePublished()}<div class="nr_current_date">{translate key="submissions.published"}: <time datetime="{$issue->getDatePublished()|date_format:"Y-m-d"}">{$issue->getDatePublished()|date_format:$dateFormatLong}</time></div>{/if}
+									{if $issue->getLocalizedDescription()}<div class="nr_current_description">{$issue->getLocalizedDescription()|strip_unsafe_html}</div>{/if}
+									<a class="nr_btn nr_btn_dark" href="{url page="issue" op="current"}">{translate key="plugins.themes.nusantaraReborn.home.viewCurrentIssue"} <span class="fa fa-arrow-right" aria-hidden="true"></span></a>
+								</div>
 							</div>
 						</div>
 					{/if}
