@@ -1,5 +1,13 @@
 # Changelog — NusantaraReborn (OJS 3.4 track)
 
+## 3.0.7.0 — 2026-12-23
+
+Compact right-sidebar Downloads usage chart below License with theme accent styling and integer Y-axis scale.
+
+- **Article Landing Page (`article_details.tpl`, `nusantara.js`, `nusantara.css`):**
+  - Moved the **Downloads** usage statistics chart (`.nr_stats_chart`) from the main reading column into the right sidebar (`.nr_article_side`) directly below the **License** box so the main column stays clean for *Abstract* → *PDF* → *References* while the chart renders at a compact, proportional sidebar width.
+  - Tuned Chart.js options via `usageStatsChartOptions.pkp` to enforce non-negative integer Y-axis ticks (`min: 0`, `precision: 0`, `suggestedMax: 4` — eliminating `-1.0..1.0` decimal axes when downloads are zero) and styled the chart stroke/bars with the active theme's accent palette.
+
 ## 3.0.6.0 — 2026-12-23
 
 De-duplicated article PDF action buttons for a cleaner reading layout.

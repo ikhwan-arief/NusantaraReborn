@@ -1283,8 +1283,33 @@ body.nr_theme .page_masthead .user_listing .nr_scopus_badge:hover { background: 
 .nr_theme .nr_highlights .swiper-button-next { color: var(--nr-primary-dark); }
 
 .nr_stats_chart { margin: 0 0 22px; }
-.nr_stats_chart canvas { max-width: 100%; }
-.nr_stats_chart .usageStatsUnavailable { color: var(--nr-muted); font-size: .9rem; }
+.nr_article_side .nr_stats_chart { margin: 0; }
+.nr_theme .nr_article_side .item.downloads_chart { padding: 18px 22px; border-radius: 6px; background: var(--nr-box); }
+.nr_theme .nr_article_side .item.downloads_chart .label {
+    position: relative;
+    display: block;
+    margin: 0 0 12px;
+    padding-left: 16px;
+    color: var(--nr-ink);
+    font-family: var(--nr-font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.nr_theme .nr_article_side .item.downloads_chart .label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .14em;
+    bottom: .14em;
+    width: 5px;
+    background: var(--nr-accent-bright);
+}
+.nr_ornaments_subtle .nr_article_side .item.downloads_chart .label::before {
+    box-shadow: 3px 0 0 0 var(--nr-page-bg), 6px 0 0 0 var(--nr-accent-bright);
+}
+.nr_stats_chart canvas { display: block; width: 100% !important; max-width: 100%; height: auto !important; }
+.nr_stats_chart .usageStatsUnavailable { color: var(--nr-muted); font-size: .88rem; }
 
 .nr_orcid_link { display: inline-flex; align-self: center; margin-left: 6px; text-decoration: none; }
 .nr_ror { display: inline-flex; margin-left: 4px; text-decoration: none; }

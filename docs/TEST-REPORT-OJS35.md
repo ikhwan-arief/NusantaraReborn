@@ -123,3 +123,9 @@ Penyempurnaan halaman artikel (pembaca PDF.js inline di bawah abstrak, urutan Ab
 | Uji | Hasil | Catatan |
 |---|---|---|
 | Build & penghapusan tombol redundan | Lulus | `nusantaraReborn-2.0.7.0.tar.gz`; tombol *Download PDF* tampil tepat 1× di kanan atas dan *Full Screen* tampil tepat 1× pada header pembaca PDF inline |
+
+## Pembaruan 2.0.8.0 — 23 Desember 2026 (grafik Downloads proporsional di bawah License pada kolom kanan)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build & relokasi grafik Downloads ke bawah License | Lulus | `nusantaraReborn-2.0.8.0.tar.gz`; `.nr_stats_chart` berada di dalam `<aside class="entry_details nr_article_side">` tepat di bawah *License* dengan sumbu-Y bilangan bulat ≥ 0 |

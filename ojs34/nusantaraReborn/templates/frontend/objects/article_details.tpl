@@ -116,20 +116,6 @@
 				</section>
 			{/if}
 
-			{* 4. USAGE STATISTICS GRAPH (Downloads chart when enabled in Theme Settings) *}
-			{if $activeTheme && $activeTheme->getOption('displayStats') != 'none'}
-				{$activeTheme->displayUsageStatsGraph($article->getId())}
-				<section class="item downloads_chart nr_box nr_stats_chart">
-					<h2 class="label nr_title">{translate key="plugins.themes.default.displayStats.downloads"}</h2>
-					<div class="value">
-						<canvas class="usageStatsGraph" data-object-type="Submission" data-object-id="{$article->getId()|escape}"></canvas>
-						<div class="usageStatsUnavailable" data-object-type="Submission" data-object-id="{$article->getId()|escape}">
-							{translate key="plugins.themes.default.displayStats.noStats"}
-						</div>
-					</div>
-				</section>
-			{/if}
-
 			{call_hook name="Templates::Article::Main"}
 
 			{if $publication->getLocalizedData('dataAvailability')}
@@ -284,6 +270,20 @@
 						</div>
 					{/if}
 					{$nrLicenseTerms}
+				</section>
+			{/if}
+
+			{* USAGE STATISTICS GRAPH (Downloads chart below License in right sidebar) *}
+			{if $activeTheme && $activeTheme->getOption('displayStats') != 'none'}
+				{$activeTheme->displayUsageStatsGraph($article->getId())}
+				<section class="item downloads_chart nr_box nr_stats_chart">
+					<h2 class="label nr_title">{translate key="plugins.themes.default.displayStats.downloads"}</h2>
+					<div class="value">
+						<canvas class="usageStatsGraph" data-object-type="Submission" data-object-id="{$article->getId()|escape}"></canvas>
+						<div class="usageStatsUnavailable" data-object-type="Submission" data-object-id="{$article->getId()|escape}">
+							{translate key="plugins.themes.default.displayStats.noStats"}
+						</div>
+					</div>
 				</section>
 			{/if}
 		</aside>

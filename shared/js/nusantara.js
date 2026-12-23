@@ -17,6 +17,78 @@
         return (link.origin + link.pathname).replace(/\/+$/, '');
     }
 
+    // Tune OJS Usage Statistics Chart.js options (Chart.js v2 in OJS 3.3/3.4 and v4 in OJS 3.5)
+    // BEFORE usage-stats-chart.js initializes: enforce non-negative integer Y-axis ticks (no -1.0..1.0
+    // decimals on zero-download articles) and apply the active theme accent colour.
+    document.addEventListener('usageStatsChartOptions.pkp', function(event) {
+        var opts = event && event.chartOptions;
+        if (!opts || !document.body || !document.body.classList.contains('nr_theme')) {
+            return;
+        }
+        var styles = window.getComputedStyle(document.body);
+        var accent = (styles.getPropertyValue('--nr-accent-bright') || styles.getPropertyValue('--nr-accent') || '').trim();
+        var hexToRgba = function(hex, alpha) {
+            var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return m ? ('rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + alpha + ')') : '';
+        };
+        var stroke = hexToRgba(accent, 0.88) || accent;
+        var fill = hexToRgba(accent, 0.22) || stroke;
+        if (stroke && opts.elements) {
+            if (opts.elements.line) {
+                opts.elements.line.borderColor = stroke;
+                opts.elements.line.backgroundColor = fill;
+                opts.elements.line.borderWidth = 2;
+            }
+            if (opts.elements.bar) {
+                opts.elements.bar.backgroundColor = fill;
+                opts.elements.bar.borderColor = stroke;
+                opts.elements.bar.borderWidth = 1;
+            }
+            if (opts.elements.rectangle) {
+                opts.elements.rectangle.backgroundColor = fill;
+            }
+            if (opts.elements.point) {
+                opts.elements.point.backgroundColor = stroke;
+                opts.elements.point.borderColor = stroke;
+            }
+        }
+        if (opts.scales) {
+            // Chart.js v4 (OJS 3.5)
+            if (opts.scales.y) {
+                opts.scales.y.min = 0;
+                opts.scales.y.suggestedMax = 4;
+                opts.scales.y.ticks = opts.scales.y.ticks || {};
+                opts.scales.y.ticks.precision = 0;
+                opts.scales.y.ticks.maxTicksLimit = 5;
+            }
+            if (opts.scales.x) {
+                opts.scales.x.ticks = opts.scales.x.ticks || {};
+                opts.scales.x.ticks.maxRotation = 0;
+                opts.scales.x.ticks.autoSkip = true;
+                opts.scales.x.ticks.maxTicksLimit = 6;
+                opts.scales.x.ticks.font = { size: 10 };
+            }
+            // Chart.js v2 (OJS 3.3 & 3.4)
+            if (opts.scales.yAxes && opts.scales.yAxes[0]) {
+                var y0 = opts.scales.yAxes[0];
+                y0.ticks = y0.ticks || {};
+                y0.ticks.beginAtZero = true;
+                y0.ticks.min = 0;
+                y0.ticks.suggestedMax = 4;
+                y0.ticks.precision = 0;
+                y0.ticks.maxTicksLimit = 5;
+            }
+            if (opts.scales.xAxes && opts.scales.xAxes[0]) {
+                var x0 = opts.scales.xAxes[0];
+                x0.ticks = x0.ticks || {};
+                x0.ticks.maxRotation = 0;
+                x0.ticks.autoSkip = true;
+                x0.ticks.maxTicksLimit = 6;
+                x0.ticks.fontSize = 10;
+            }
+        }
+    });
+
     $(function() {
         // Mark external links in rich journal-managed content without changing OJS routing.
         $('.nr_richtext a[href^="http"], .nr_additional_content a[href^="http"]').each(function() {
@@ -62,6 +134,7 @@
         bindCopyButtons();
         bindDropdowns();
         bindReferences();
+        relocateLegacyStatsChart();
         bindYearFilter();
         enhancePolicyPage();
         enhanceEditorialTeam();
@@ -176,6 +249,22 @@
                 });
             });
         });
+    }
+
+    // OJS 3.3 injects .downloads_chart via Templates::Article::Main in the left column;
+    // move it cleanly below License at the bottom of .nr_article_side to match OJS 3.4 & 3.5.
+    function relocateLegacyStatsChart() {
+        var side = document.querySelector('.nr_article_side');
+        var mainChart = document.querySelector('.nr_article_main .item.downloads_chart');
+        if (!side || !mainChart) {
+            return;
+        }
+        mainChart.classList.add('nr_box', 'nr_stats_chart');
+        var heading = mainChart.querySelector('.label');
+        if (heading) {
+            heading.classList.add('nr_title');
+        }
+        side.appendChild(mainChart);
     }
 
     function bindYearFilter() {

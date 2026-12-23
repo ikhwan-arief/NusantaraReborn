@@ -106,3 +106,9 @@ Kesetaraan fitur penuh pada OJS 3.3 (`3.3.0-23` / `3.3.0-24`): beranda 3 kolom d
 | Uji | Hasil | Catatan |
 |---|---|---|
 | Build & penghapusan tombol redundan | Lulus | `nusantaraReborn-1.0.8.0.tar.gz`; tombol *Download PDF* tampil tepat 1× di kanan atas dan *Full Screen* tampil tepat 1× pada header pembaca PDF inline |
+
+## Pembaruan 1.0.9.0 — 23 Desember 2026 (grafik Downloads proporsional di bawah License pada kolom kanan)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build & relokasi grafik Downloads ke bawah License | Lulus | `nusantaraReborn-1.0.9.0.tar.gz`; `.downloads_chart` diposisikan di kolom kanan di bawah *License* dengan sumbu-Y bilangan bulat ≥ 0 dan warna aksen tema |

@@ -161,7 +161,7 @@ Catatan keamanan: isi Dewan Redaksi, Custom Page, dan ketentuan lisensi disaring
 
 | Hal | Penjelasan |
 |---|---|
-| **Statistik penggunaan** | Opsi *Statistik penggunaan* (Nonaktif/Batang/Garis) berasal dari Default Theme dan tetap tersedia di pengaturan theme. Bila aktif, grafik unduhan tampil di halaman artikel. Angka *Dilihat* dan *Unduhan* di kotak Informasi Artikel diambil dari statistik OJS. |
+| **Statistik penggunaan** | Opsi *Statistik penggunaan* (Nonaktif/Batang/Garis) berasal dari Default Theme dan tetap tersedia di pengaturan theme. Bila aktif, grafik *Downloads* tampil proporsional di kolom kanan halaman artikel tepat di bawah kotak *License*. Angka *Dilihat* dan *Unduhan* di kotak Informasi Artikel diambil dari statistik OJS. |
 | **Dewan Redaksi (Masthead)** | Di OJS 3.5 halaman ini dibentuk dari **peran pengguna**, bukan dari teks HTML. Atur di *Pengguna & Peran*: aktifkan *Tampilkan di masthead* pada peran, lalu beri pengguna peran tersebut beserta tanggal mulai. Theme hanya menata tampilannya; riwayat editorial (*Editorial History*) juga ikut tertata. Format HTML Dewan Redaksi di bagian 3 hanya berlaku untuk OJS 3.3. |
 | **Highlights** | Fitur beranda baru OJS 3.5 (*Pengaturan > Situs Web > Highlights*). Bila diisi, slider tampil di bawah hero. |
 | **Afiliasi dan ROR** | Penulis dapat memiliki beberapa afiliasi. Afiliasi yang dipilih dari daftar ROR otomatis bernama sesuai registri ROR dan diberi tautan ROR. Afiliasi ganda dinomori di halaman artikel. |
