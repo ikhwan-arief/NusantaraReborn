@@ -1,5 +1,12 @@
 # Changelog — NusantaraReborn (OJS 3.4 track)
 
+## 3.0.6.0 — 2026-12-23
+
+De-duplicated article PDF action buttons for a cleaner reading layout.
+
+- **Article Landing Page (`article_details.tpl`):**
+  - Removed redundant PDF action buttons so each action appears strictly once on the page when the inline `pdfJsViewer` is active: the top-right `.nr_side_actions` box displays a single primary **Download PDF** button (with file size) followed directly by **Copy link** and **Share** (keeping **View Online** only for non-PDF primary galleys such as HTML/XML), while the inline **PDF** frame header displays only a clean **Full Screen** button.
+
 ## 3.0.5.0 — 2026-12-23
 
 Issue right-sidebar Custom Blocks placement, justified article abstract typography, and bundled user documentation suite.

@@ -79,20 +79,14 @@
 				<section class="item nr_inline_pdf" id="nrInlinePdf">
 					<div class="nr_section_head nr_inline_pdf_head">
 						<h2 class="label nr_title">{$nrPdfGalley->getGalleyLabel()|escape}</h2>
-						<div class="nr_inline_pdf_tools">
-							{if $nrPdfViewUrl}
+						{if $nrPdfViewUrl}
+							<div class="nr_inline_pdf_tools">
 								<a class="nr_btn nr_btn_outline nr_btn_small" href="{$nrPdfViewUrl|escape}" target="_blank" rel="noopener">
 									<span class="fa fa-arrows-alt" aria-hidden="true"></span>
 									<span>{translate key="plugins.themes.nusantaraReborn.article.fullScreen"}</span>
 								</a>
-							{/if}
-							{if $nrPdfDownloadUrl}
-								<a class="nr_btn nr_btn_primary nr_btn_small" href="{$nrPdfDownloadUrl|escape}">
-									<span class="fa fa-download" aria-hidden="true"></span>
-									<span>{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}</span>
-								</a>
-							{/if}
-						</div>
+							</div>
+						{/if}
 					</div>
 					<div class="nr_inline_pdf_frame">
 						<iframe src="{$nrPdfEmbedUrl|escape}" title="{$nrPdfGalley->getGalleyLabel()|escape}: {$publication->getLocalizedTitle()|strip_tags|escape}" loading="lazy" allow="fullscreen" webkitallowfullscreen="webkitallowfullscreen"></iframe>
@@ -173,8 +167,8 @@
 						<span>{if $nrGalley->isPdfGalley()}{translate key="plugins.themes.nusantaraReborn.article.downloadPdf"}{else}{$nrGalley->getGalleyLabel()|escape}{/if}{if $nrGalleySize} <small>({$nrGalleySize|escape})</small>{/if}</span>
 						<span class="fa fa-download" aria-hidden="true"></span>
 					</a>
-					{if $nrGalleyViewUrl}
-						<a class="nr_btn nr_btn_dark nr_view_online" href="{$nrGalleyViewUrl|escape}">
+					{if $nrGalleyViewUrl && (!$nrPdfEmbedUrl || !$nrGalley->isPdfGalley())}
+						<a class="nr_btn nr_btn_outline nr_view_online" href="{$nrGalleyViewUrl|escape}">
 							<span class="fa fa-eye" aria-hidden="true"></span>
 							<span>{translate key="plugins.themes.nusantaraReborn.article.readOnline"}</span>
 						</a>

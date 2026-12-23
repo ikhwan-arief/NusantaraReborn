@@ -106,3 +106,9 @@ Kesetaraan fitur penuh pada OJS 3.4 (`3.4.0-12` / `3.4.0-13`): beranda 3 kolom d
 |---|---|---|
 | Build, kontras WCAG AA, dan sintaks PHP | Lulus | `scripts/build.sh 34` sukses (`nusantaraReborn-3.0.5.0.tar.gz`) |
 | Penempatan Custom Block di bawah *Author Countries* & abstrak *justified* | Lulus | `Templates::Common::Sidebar` tampil di dalam `<aside class="nr_issue_side">` tepat di bawah *Author Countries* tanpa duplikasi `.nr_sidebar_band` (tetap 1 eksekusi hook); teks abstrak artikel `text-align: justify` |
+
+## Pembaruan 3.0.6.0 — 23 Desember 2026 (penghapusan duplikasi tombol PDF di halaman artikel)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build & penghapusan tombol redundan | Lulus | `nusantaraReborn-3.0.6.0.tar.gz`; tombol *Download PDF* tampil tepat 1× di kanan atas dan *Full Screen* tampil tepat 1× pada header pembaca PDF inline |
