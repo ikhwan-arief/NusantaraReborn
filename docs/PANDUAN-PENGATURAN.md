@@ -1,5 +1,8 @@
 # Panduan Pengaturan NusantaraReborn
 
+> **Kelompok Panduan Pengguna NusantaraReborn (OJS 3.3 · 3.4 · 3.5):**
+> **[Indeks Panduan](README.md)** · **[1. Panduan Pengaturan Theme](PANDUAN-PENGATURAN.md)** · **[2. Panduan Halaman Kebijakan & Dewan Redaksi](PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md)** · **[3. Panduan Warna Kustom (Custom Stylesheet)](PANDUAN-WARNA-KUSTOM.md)** · **[Contoh CSS Siap Unggah](nusantara-warna-kustom.css)**
+
 Untuk pengelola jurnal (Journal Manager) pada OJS 3.3 (NusantaraReborn 1.x), OJS 3.4 (3.x), dan OJS 3.5 (2.x). Perbedaan khusus OJS 3.4/3.5 ada di bagian 4. Developed by Ikhwan Arief (ikhwan[at]unand.ac.id). Copyright (c) 2026 Ikhwan Arief. Dokumentasi: CC BY-NC 4.0.
 
 Panduan ini menjelaskan arti setiap isian di pengaturan theme dan pengaturan OJS lain yang memengaruhi tampilan. Prinsipnya: **isian yang kosong disembunyikan**. Theme tidak pernah mengisi teks contoh, klaim peer review, akses terbuka, indeksasi, atau identitas institusi. Jadi isi hanya hal yang benar untuk jurnal Anda.
@@ -40,7 +43,7 @@ Di atas pengaturan theme ada blok **Panduan NusantaraReborn** yang menampilkan p
 
 | Isian | Arti | Cara mengisi |
 |---|---|---|
-| **Preset warna** | Paket warna, ornamen, latar hero bawaan, dan pasangan font Google. | Pilih salah satu: Zamrud Khatulistiwa (hijau-emas, bawaan), Bahari Nusantara (biru-turkuois), Batik Sogan (cokelat-tembaga), Merah Putih (merah-arang), Tenun Senja (nila-terakota). Semua preset sudah diuji kontras WCAG AA; struktur halaman tidak berubah. |
+| **Preset warna** | Paket warna, ornamen, latar hero bawaan, dan pasangan font Google. | Pilih salah satu: Zamrud Khatulistiwa (hijau-emas, bawaan), Bahari Nusantara (biru-turkuois), Batik Sogan (cokelat-tembaga), Merah Putih (merah-arang), Tenun Senja (nila-terakota). Semua preset sudah diuji kontras WCAG AA; struktur halaman tidak berubah. Jika ingin memakai warna identitas/logo jurnal sendiri, lihat **[Panduan Warna Kustom (Custom Stylesheet)](PANDUAN-WARNA-KUSTOM.md)**. |
 | **Ornamen Nusantara** | Motif dekoratif halus di hero, garis header, dan footer. | *Halus* untuk nuansa Indonesia; *Nonaktif* untuk tampilan polos. Area baca (abstrak, artikel, tabel) selalu tanpa ornamen. |
 | **Sumber font** | Asal huruf. | *Font sistem* (disarankan): cepat, tanpa permintaan ke server luar. *Google Fonts*: memuat pasangan font preset dari fonts.googleapis.com. Jika font gagal dimuat, font sistem dipakai. |
 

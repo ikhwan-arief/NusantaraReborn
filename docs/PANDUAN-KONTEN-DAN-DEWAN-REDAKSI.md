@@ -1,5 +1,8 @@
 # Panduan Penulisan Halaman Kebijakan (Custom Page) dan Dewan Redaksi — NusantaraReborn
 
+> **Kelompok Panduan Pengguna NusantaraReborn (OJS 3.3 · 3.4 · 3.5):**
+> **[Indeks Panduan](README.md)** · **[1. Panduan Pengaturan Theme](PANDUAN-PENGATURAN.md)** · **[2. Panduan Halaman Kebijakan & Dewan Redaksi](PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md)** · **[3. Panduan Warna Kustom (Custom Stylesheet)](PANDUAN-WARNA-KUSTOM.md)** · **[Contoh CSS Siap Unggah](nusantara-warna-kustom.css)**
+
 Berlaku untuk **semua versi NusantaraReborn**:
 - **OJS 3.3** (seri `1.x`)
 - **OJS 3.4** (seri `3.x`)

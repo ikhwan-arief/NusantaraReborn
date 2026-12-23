@@ -46,17 +46,25 @@ php lib/pkp/tools/installPluginVersion.php plugins/themes/nusantaraReborn/versio
 
 **Upgrade OJS** (3.3 → 3.4/3.5): ikuti upgrade resmi OJS, lalu ganti seluruh folder theme dengan paket untuk versi OJS baru. Pengaturan theme ikut terbawa. Simpan form pengaturan theme sekali setelah upgrade.
 
-## Dokumentasi
+## Panduan & Dokumentasi
 
-| Dokumen | Isi |
+Seluruh panduan penggunaan untuk Pengelola Jurnal (*Journal Manager*) dikelompokkan terpadu di **[Pusat Panduan Pengguna (`docs/README.md`)](docs/README.md)** dan ikut disertakan di dalam folder `docs/` pada setiap paket `.tar.gz` untuk OJS 3.3, 3.4, dan 3.5:
+
+### Kelompok Panduan Pengelola Jurnal (Semua Versi: OJS 3.3 · 3.4 · 3.5)
+
+| Urutan | Panduan | Isi |
+|---|---|---|
+| **Indeks** | **[Pusat Panduan Pengguna](docs/README.md)** | Halaman indeks utama yang menggabungkan seluruh panduan NusantaraReborn secara berurutan. |
+| **1** | **[Panduan Pengaturan Theme](docs/PANDUAN-PENGATURAN.md)** | Penyusunan menu dari Navigasi OJS, arti setiap isian pengaturan theme, perbedaan OJS 3.3 / 3.4 / 3.5, dan daftar periksa pra-publikasi. *(Tersedia juga [Panduan Pemakaian OJS 3.3 versi PDF](docs/Panduan-NusantaraReborn-OJS33.pdf)).* |
+| **2** | **[Panduan Halaman Kebijakan & Dewan Redaksi](docs/PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md)** | Panduan lengkap & templat HTML siap salin-tempel untuk menyusun halaman kebijakan (*Custom Page* dengan navigasi *On this page*, bagian bernomor & berikon, kotak catatan, dan prosedur penyelesaian masalah sesuai standar COPE/DOAJ v5) serta halaman Dewan Redaksi berbendera & berlencana Scopus/ORCID untuk **OJS 3.3, 3.4, dan 3.5**. |
+| **3** | **[Panduan Custom Stylesheet & Warna Kustom](docs/PANDUAN-WARNA-KUSTOM.md)** | Cara mengganti warna theme sesuai warna logo/sampul jurnal lewat *Journal style sheet* (aman saat upgrade), kamus lengkap variabel `--nr-*`, pengaturan latar menu aktif & dropdown non-putih, serta 4 templat CSS siap pakai (+ berkas contoh [nusantara-warna-kustom.css](docs/nusantara-warna-kustom.css) dan [versi PDF](docs/Panduan-Warna-Kustom-NusantaraReborn.pdf)). |
+
+### Referensi Rilis, Laporan Uji, & Audit Keamanan
+
+| Dokumen | Tautan per Jalur OJS |
 |---|---|
-| [Panduan Pemakaian OJS 3.3 (PDF)](docs/Panduan-NusantaraReborn-OJS33.pdf) | Instalasi, menu Navigasi, seluruh isian Appearance, penulisan Dewan Redaksi, dan Custom Page kebijakan, lengkap dengan tangkapan layar. |
-| [Panduan Warna Kustom (PDF)](docs/Panduan-Warna-Kustom-NusantaraReborn.pdf) | Mengganti warna theme hanya dengan *Journal style sheet* OJS; berlaku untuk ketiga versi. |
-| [Contoh stylesheet warna](docs/nusantara-warna-kustom.css) | Berkas `.css` siap unggah (palet "Ungu Akademik") untuk panduan warna kustom. |
-| [Panduan Pengaturan](docs/PANDUAN-PENGATURAN.md) | Ringkasan arti setiap isian theme dan pengaturan OJS terkait, termasuk perbedaan OJS 3.4/3.5 dan daftar periksa. |
-| [Panduan Konten Kebijakan & Dewan Redaksi](docs/PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md) | Panduan lengkap & templat HTML siap pakai untuk menyusun halaman kebijakan (*Custom Page* dengan navigasi *On this page*, bagian bernomor & berikon, kotak catatan, dan prosedur penyelesaian masalah sesuai standar COPE/DOAJ v5) serta halaman Dewan Redaksi berbendera & berlencana Scopus/ORCID untuk **OJS 3.3, 3.4, dan 3.5**. |
-| README dan CHANGELOG per versi | [OJS 3.3](ojs33/nusantaraReborn/README.md) · [OJS 3.4](ojs34/nusantaraReborn/README.md) · [OJS 3.5](ojs35/nusantaraReborn/README.md); riwayat perubahan: [3.3](ojs33/nusantaraReborn/CHANGELOG.md) · [3.4](ojs34/nusantaraReborn/CHANGELOG.md) · [3.5](ojs35/nusantaraReborn/CHANGELOG.md) |
-| Laporan uji | [OJS 3.3](docs/TEST-REPORT-OJS33.md) · [OJS 3.4](docs/TEST-REPORT-OJS34.md) · [OJS 3.5](docs/TEST-REPORT-OJS35.md) |
+| README & CHANGELOG paket | [OJS 3.3](ojs33/nusantaraReborn/README.md) ([CHANGELOG](ojs33/nusantaraReborn/CHANGELOG.md)) · [OJS 3.4](ojs34/nusantaraReborn/README.md) ([CHANGELOG](ojs34/nusantaraReborn/CHANGELOG.md)) · [OJS 3.5](ojs35/nusantaraReborn/README.md) ([CHANGELOG](ojs35/nusantaraReborn/CHANGELOG.md)) |
+| Laporan pengujian runtime | [OJS 3.3](docs/TEST-REPORT-OJS33.md) · [OJS 3.4](docs/TEST-REPORT-OJS34.md) · [OJS 3.5](docs/TEST-REPORT-OJS35.md) |
 | Audit keamanan | [OJS 3.3](docs/SECURITY-AUDIT-OJS33.md) · [OJS 3.4](docs/SECURITY-AUDIT-OJS34.md) · [OJS 3.5](docs/SECURITY-AUDIT-OJS35.md) |
 
 ## Struktur repositori
@@ -101,4 +109,4 @@ Developed by Ikhwan Arief (ikhwan[at]unand.ac.id). Copyright (c) 2026 Ikhwan Ari
 
 Features across all three OJS tracks: five WCAG AA-checked colour presets, optional Nusantara ornaments, system or Google fonts, a full homepage (hero, journal information, balanced 1–3 column Current Issue / Editor-in-Chief / Announcements showcase, configurable 3–5 Latest Articles cards with multi-format galleys and corresponding-author markers), a 2-column Issue Table of Contents (numbered author affiliations with country flags, batched Views & Downloads statistics, Issue Statistics box, and offline SVG world choropleth map of author countries), an enriched article page with inline PDF.js viewer below the abstract and streamlined sidebar actions + How to Cite, Editorial Team cards/tables (3.3/3.4) or native Masthead badges & flags (3.5), structured policy pages, full Google Scholar / Dublin Core preservation + rich Schema.org JSON-LD (`ScholarlyArticle` with open-access PDF `MediaObject`, `PublicationIssue`, `CollectionPage`, `BreadcrumbList`), and HTMLPurifier sanitising.
 
-Guides (Indonesian, with English summary): [OJS 3.3 user guide](docs/Panduan-NusantaraReborn-OJS33.pdf), [custom colours with the journal style sheet](docs/Panduan-Warna-Kustom-NusantaraReborn.pdf) (all versions), [settings guide](docs/PANDUAN-PENGATURAN.md), [policy pages & editorial board authoring guide](docs/PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md) (all versions). Code: GPL-3.0-or-later; original documentation and visual assets: CC BY-NC 4.0.
+Guides group ([docs/README.md](docs/README.md), Indonesian with English summaries, bundled in every package): [1. Settings Guide](docs/PANDUAN-PENGATURAN.md) ([OJS 3.3 PDF](docs/Panduan-NusantaraReborn-OJS33.pdf)), [2. Policy Pages & Editorial Board Guide](docs/PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md), and [3. Custom Stylesheet & Brand Colours Guide](docs/PANDUAN-WARNA-KUSTOM.md) ([sample CSS](docs/nusantara-warna-kustom.css), [PDF](docs/Panduan-Warna-Kustom-NusantaraReborn.pdf)). Code: GPL-3.0-or-later; original documentation and visual assets: CC BY-NC 4.0.
