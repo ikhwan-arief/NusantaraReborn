@@ -12,7 +12,7 @@ import os
 from playwright.sync_api import sync_playwright
 from common import BASE, JOURNAL, LAUNCH, ROOT, SHOTS, TRACK, login
 
-VERSION = {"33": "1.0.6.0", "34": "3.0.4.0", "35": "2.0.5.0"}[TRACK]
+VERSION = {"33": "1.0.7.0", "34": "3.0.5.0", "35": "2.0.6.0"}[TRACK]
 TARBALL = os.path.join(ROOT, "dist", "ojs" + TRACK, f"nusantaraReborn-{VERSION}.tar.gz")
 os.makedirs(SHOTS, exist_ok=True)
 

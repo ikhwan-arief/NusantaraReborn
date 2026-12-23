@@ -18,15 +18,17 @@
 {/strip}
 		</div><!-- pkp_structure_main -->
 
-		{capture assign="sidebarCode"}{call_hook name="Templates::Common::Sidebar"}{/capture}
-		{if empty($isFullWidth) && $sidebarCode}
-			<div class="pkp_structure_sidebar left" role="complementary" aria-label="{translate|escape key="common.navigation.sidebar"}">
-				{$sidebarCode}
-			</div>
+		{if empty($nrSkipFooterSidebar)}
+			{capture assign="sidebarCode"}{call_hook name="Templates::Common::Sidebar"}{/capture}
+			{if empty($isFullWidth) && $sidebarCode|trim !== ''}
+				<div class="pkp_structure_sidebar left" role="complementary" aria-label="{translate|escape key="common.navigation.sidebar"}">
+					{$sidebarCode}
+				</div>
+			{/if}
 		{/if}
 	</div><!-- pkp_structure_content -->
 
-	{if !empty($isFullWidth) && $sidebarCode}
+	{if empty($nrSkipFooterSidebar) && !empty($isFullWidth) && $sidebarCode|trim !== ''}
 		<div class="nr_sidebar_band">
 			<div class="pkp_structure_sidebar nr_wrap" role="complementary" aria-label="{translate|escape key="common.navigation.sidebar"}">
 				{$sidebarCode}

@@ -110,3 +110,10 @@ Penyempurnaan halaman artikel (pembaca PDF.js inline di bawah abstrak, urutan Ab
 | Build, kontras WCAG AA, sintaks PHP 8.3, dan audit locale | Lulus | `scripts/build.sh 35` sukses (`nusantaraReborn-2.0.5.0.tar.gz`); `php -l` bersih; 153 string `id` & `en` sinkron |
 | Uji runtime Docker OJS `3.5.0-7` (artikel dengan & tanpa PDF galley) | Lulus | Artikel dengan PDF menampilkan pembaca PDF.js inline (`loading="lazy"`) & tombol *Download PDF* + *View Online*; artikel tanpa PDF menampilkan pemberitahuan bersih tanpa iframe rusak; seluruh rute HTTP 200 dan 0 error PHP |
 | Kompatibilitas Pengindeks (`citation_*`, `DC.*`) & JSON-LD Schema.org | Lulus | Seluruh tag Google Scholar & Dublin Core utuh; JSON-LD `ScholarlyArticle` menyertakan `encoding` PDF akses terbuka, `isAccessibleForFree`, `pageStart`/`pageEnd`, ditambah `PublicationIssue`, `CollectionPage`, dan `BreadcrumbList` |
+
+## Pembaruan 2.0.6.0 — 23 Desember 2026 (Custom Block di kanan halaman Issue & abstrak rata kiri-kanan)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build, kontras WCAG AA, dan sintaks PHP | Lulus | `scripts/build.sh 35` sukses (`nusantaraReborn-2.0.6.0.tar.gz`) |
+| Penempatan Custom Block di bawah *Author Countries* & abstrak *justified* | Lulus | `Templates::Common::Sidebar` tampil di dalam `<aside class="nr_issue_side">` tepat di bawah *Author Countries* tanpa duplikasi `.nr_sidebar_band` (tetap 1 eksekusi hook); teks abstrak artikel `text-align: justify` |

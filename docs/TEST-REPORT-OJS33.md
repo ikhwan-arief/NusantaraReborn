@@ -93,3 +93,10 @@ Kesetaraan fitur penuh pada OJS 3.3 (`3.3.0-23` / `3.3.0-24`): beranda 3 kolom d
 | Build, kontras WCAG AA, sintaks PHP 8.2, dan audit locale | Lulus | `scripts/build.sh 33` sukses (`nusantaraReborn-1.0.6.0.tar.gz`); `php -l` bersih; 158 string `id_ID` & `en_US` sinkron tanpa kunci hilang/yatim |
 | Uji runtime Docker OJS `3.3.0-23` (semua rute publik) | Lulus | Beranda, Issue Terkini, Arsip, Detail Artikel (dengan PDF galley), Tentang, Dewan Redaksi, Pengumuman, Pencarian semuanya HTTP 200 dan 0 error/warning PHP |
 | Pembaca PDF inline, Peta Negara Penulis SVG, & JSON-LD SEO | Lulus | `iframe` PDF.js termuat *lazy* di bawah abstrak; peta dunia SVG & statistik terbitan tampil; JSON-LD `ScholarlyArticle` (termasuk `encoding` PDF OA), `PublicationIssue`, `CollectionPage`, dan `BreadcrumbList` valid dengan atribut `<time datetime>` strftime `%Y-%m-%d` |
+
+## Pembaruan 1.0.7.0 — 23 Desember 2026 (Custom Block di kanan halaman Issue & abstrak rata kiri-kanan)
+
+| Uji | Hasil | Catatan |
+|---|---|---|
+| Build, kontras WCAG AA, dan sintaks PHP | Lulus | `scripts/build.sh 33` sukses (`nusantaraReborn-1.0.7.0.tar.gz`) |
+| Penempatan Custom Block di bawah *Author Countries* & abstrak *justified* | Lulus | `Templates::Common::Sidebar` tampil di dalam `<aside class="nr_issue_side">` tepat di bawah *Author Countries* tanpa duplikasi `.nr_sidebar_band` (tetap 1 eksekusi hook); teks abstrak artikel `text-align: justify` |

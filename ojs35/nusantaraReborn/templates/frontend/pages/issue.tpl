@@ -14,10 +14,11 @@
 		<h1 class="page_title nr_title">{translate key="current.noCurrentIssue"}</h1>
 		{include file="frontend/components/notification.tpl" type="warning" messageKey="current.noCurrentIssueDesc"}
 	{else}
+		{capture assign="nrIssueSidebarCode"}{call_hook name="Templates::Common::Sidebar"}{/capture}
 		{include file="frontend/components/breadcrumbs_issue.tpl" currentTitle=$issueIdentification}
 		<h1 class="page_title nr_title">{$issueIdentification|escape}</h1>
-		{include file="frontend/objects/issue_toc.tpl"}
+		{include file="frontend/objects/issue_toc.tpl" nrIssueSidebarCode=$nrIssueSidebarCode}
 	{/if}
 </div>
 
-{include file="frontend/components/footer.tpl" isFullWidth=true}
+{include file="frontend/components/footer.tpl" isFullWidth=true nrSkipFooterSidebar=!empty($issue)}

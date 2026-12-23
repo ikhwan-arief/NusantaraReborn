@@ -10,9 +10,9 @@ Pilih paket sesuai versi OJS. Paket untuk satu versi **tidak** dapat dipakai di 
 
 | Versi OJS | Seri theme | Versi terbaru | Paket | Rilis |
 |---|---|---|---|---|
-| OJS 3.3 (diuji 3.3.0-23 / 3.3.0-24) | 1.x | **1.0.6.0** | [`dist/ojs33/nusantaraReborn-1.0.6.0.tar.gz`](dist/ojs33/nusantaraReborn-1.0.6.0.tar.gz) | [v1.0.6.0](../../releases/tag/v1.0.6.0) |
-| OJS 3.4 (diuji 3.4.0-12 / 3.4.0-13) | 3.x | **3.0.4.0** | [`dist/ojs34/nusantaraReborn-3.0.4.0.tar.gz`](dist/ojs34/nusantaraReborn-3.0.4.0.tar.gz) | [v3.0.4.0](../../releases/tag/v3.0.4.0) |
-| OJS 3.5 (diuji 3.5.0-6 / 3.5.0-7) | 2.x | **2.0.5.0** | [`dist/ojs35/nusantaraReborn-2.0.5.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.5.0.tar.gz) | [v2.0.5.0](../../releases/tag/v2.0.5.0) |
+| OJS 3.3 (diuji 3.3.0-23 / 3.3.0-24) | 1.x | **1.0.7.0** | [`dist/ojs33/nusantaraReborn-1.0.7.0.tar.gz`](dist/ojs33/nusantaraReborn-1.0.7.0.tar.gz) | [v1.0.7.0](../../releases/tag/v1.0.7.0) |
+| OJS 3.4 (diuji 3.4.0-12 / 3.4.0-13) | 3.x | **3.0.5.0** | [`dist/ojs34/nusantaraReborn-3.0.5.0.tar.gz`](dist/ojs34/nusantaraReborn-3.0.5.0.tar.gz) | [v3.0.5.0](../../releases/tag/v3.0.5.0) |
+| OJS 3.5 (diuji 3.5.0-6 / 3.5.0-7) | 2.x | **2.0.6.0** | [`dist/ojs35/nusantaraReborn-2.0.6.0.tar.gz`](dist/ojs35/nusantaraReborn-2.0.6.0.tar.gz) | [v2.0.6.0](../../releases/tag/v2.0.6.0) |
 
 Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 setiap paket ada di [`dist/SHA256SUMS`](dist/SHA256SUMS). Versi lama tetap disimpan di `dist/` sebagai arsip; gunakan versi terbaru.
 
@@ -22,8 +22,8 @@ Semua rilis tersedia di halaman [Releases](../../releases). Checksum SHA-256 set
 - **Ornamen Nusantara** halus di header, hero, dan footer, yang dapat dimatikan. Area baca selalu polos.
 - **Font sistem** (tanpa permintaan ke server luar) atau pasangan **Google Fonts** sesuai preset.
 - **Beranda lengkap & proporsional**: hero dengan teks dan tombol aksi, *About the Journal* beserta sorotan profil, kotak *Journal Information*, baris terpadu 1–3 kolom (*Current Issue*, *Editor-in-Chief*, *Announcements*), pilihan 3, 4, atau 5 kartu *Latest Articles* dengan penanda penulis korespondensi (`*`) dan dukungan multi-galley (PDF, HTML, EPUB, XML/JATS, DOCX, dll.), serta pita blok kustom dinamis 1–4 kolom di atas footer.
-- **Halaman terbitan (Issue TOC) 2 kolom**: daftar artikel di kiri dengan afiliasi bernomor, bendera negara penulis, multi-galley, DOI, dan statistik *Views & Downloads* per artikel dalam satu query batch; kolom kanan menampilkan sampul proporsional, kotak *Issue Statistics*, serta peta dunia *Author Countries* (*offline SVG*) lengkap dengan rincian bendera negara (masing-masing dapat diaktifkan/disembunyikan).
-- **Halaman artikel**: pembaca PDF inline bawaan OJS (`pdfJsViewer`, *lazy-loaded*) langsung di bawah abstrak & kata kunci, diikuti referensi dan grafik statistik unduhan; panel kanan atas berisi tombol *Download PDF*, *View Online*, salin tautan, dan *Share* (termasuk WhatsApp), diikuti langsung oleh *How to Cite*, informasi artikel (DOI, statistik), tanggal editorial (opsional), penulis korespondensi, lisensi, dan artikel terkait.
+- **Halaman terbitan (Issue TOC) 2 kolom**: daftar artikel di kiri dengan afiliasi bernomor, bendera negara penulis, multi-galley, DOI, dan statistik *Views & Downloads* per artikel dalam satu query batch; kolom kanan menampilkan sampul proporsional, kotak *Issue Statistics*, peta dunia *Author Countries* (*offline SVG*) lengkap dengan rincian bendera negara (masing-masing dapat diaktifkan/disembunyikan), serta area *Custom Blocks* / *Sidebar* tepat di bawah *Author Countries*.
+- **Halaman artikel**: teks abstrak rata kiri-kanan (*justified*), pembaca PDF inline bawaan OJS (`pdfJsViewer`, *lazy-loaded*) langsung di bawah abstrak & kata kunci, diikuti referensi dan grafik statistik unduhan; panel kanan atas berisi tombol *Download PDF*, *View Online*, salin tautan, dan *Share* (termasuk WhatsApp), diikuti langsung oleh *How to Cite*, informasi artikel (DOI, statistik), tanggal editorial (opsional), penulis korespondensi, lisensi, dan artikel terkait.
 - **Dewan Redaksi** (OJS 3.3 dan 3.4): daftar HTML berformat Heading 2 dan daftar berpoin otomatis menjadi kartu profil dan tabel berbendera. Di OJS 3.5, *masthead* bawaan OJS ditata dengan lencana profil eksternal (Scopus/Scholar), ORCID terverifikasi, bendera negara, serta opsi menampilkan/menyembunyikan *Editorial History*.
 - **Halaman kebijakan (Custom Page)**: daftar isi *On this page*, bagian bernomor dengan ikon, kotak catatan, dan daftar dua kolom, dibentuk otomatis dari Heading 2.
 - **Menu responsif** dari Navigasi OJS, *breadcrumb*, dan penanda halaman aktif.

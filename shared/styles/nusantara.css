@@ -691,8 +691,9 @@ body.nr_theme .nr_mail { align-self: center; margin-left: 6px; color: var(--nr-i
 .nr_theme .nr_article .nr_article_main .item.nr_box { padding: 18px 22px; }
 body.nr_theme .nr_article .nr_article_main .label.nr_title { display: block; margin: 0 0 12px; font-family: var(--nr-font-serif); font-size: 1.45rem; font-weight: 700; color: var(--nr-ink); }
 body.nr_theme .nr_article .nr_article_side .nr_title { font-size: 1.3rem; }
-.nr_article .abstract .value { color: var(--nr-text); font-size: 1rem; line-height: 1.65; }
-.nr_article .abstract .value p { margin: 0 0 10px; }
+.nr_article .abstract .value { color: var(--nr-text); font-size: 1rem; line-height: 1.65; text-align: justify; }
+.nr_article .abstract .value p { margin: 0 0 10px; text-align: justify; }
+.nr_article .abstract .value p:last-child { margin-bottom: 0; }
 .nr_article .keywords { margin-bottom: 22px !important; }
 .nr_article .keywords .value { margin: 0; padding-left: 16px; color: var(--nr-text); }
 .nr_inline_pdf { margin-bottom: 24px !important; padding: 16px 20px !important; border: 1px solid var(--nr-border) !important; border-radius: 6px; background: var(--nr-card); }
@@ -830,6 +831,73 @@ body.nr_theme .nr_issue_card h3 a { color: var(--nr-ink); text-decoration: none;
 .nr_country_name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nr_country_metrics { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 4px; flex: 0 0 auto; color: var(--nr-ink); font-size: .81rem; text-align: right; }
 .nr_country_articles { color: var(--nr-muted); font-size: .77rem; font-weight: 400; }
+.nr_theme .nr_issue_side .nr_issue_custom_blocks {
+    float: none;
+    display: grid;
+    gap: 16px;
+    width: 100%;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block {
+    margin: 0;
+    padding: 18px 22px;
+    border-radius: 6px;
+    background: var(--nr-box);
+    border: 1px solid var(--nr-box-line);
+    color: var(--nr-text);
+    font-size: .9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .title {
+    position: relative;
+    display: block;
+    margin: 0 0 12px;
+    padding: 0 0 0 16px;
+    border: 0;
+    color: var(--nr-ink);
+    font-family: var(--nr-font-serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .14em;
+    bottom: .14em;
+    width: 5px;
+    background: var(--nr-accent-bright);
+}
+.nr_ornaments_subtle .nr_issue_side .nr_issue_custom_blocks .pkp_block .title::before {
+    box-shadow: 3px 0 0 0 var(--nr-page-bg), 6px 0 0 0 var(--nr-accent-bright);
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .title.pkp_screen_reader {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .title.pkp_screen_reader::before {
+    content: none;
+    display: none;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .content {
+    margin: 0;
+    padding: 0;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .content > :first-child { margin-top: 0; }
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .content > :last-child,
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block .content p:last-child,
+.nr_theme .nr_issue_side .nr_issue_custom_blocks .pkp_block ul:last-child { margin-bottom: 0; }
 .nr_issue_sections { display: grid; gap: 28px; margin-top: 0 !important; }
 .nr_theme .nr_toc_list { display: grid; gap: 14px; margin: 14px 0 0 !important; padding: 0; list-style: none; }
 .nr_theme .nr_toc_list > li { margin: 0; padding: 0; border: 0; }

@@ -1,5 +1,16 @@
 # Changelog — NusantaraReborn (OJS 3.5 track)
 
+## 2.0.6.0 — 2026-12-23
+
+Issue right-sidebar Custom Blocks placement, justified article abstract typography, and bundled user documentation suite.
+
+- **Issue Page Right Sidebar (`issue.tpl`, `issue_toc.tpl`, `footer.tpl`, `nusantara.css`):**
+  - Placed OJS sidebar and Custom Blocks (`Templates::Common::Sidebar`) directly inside the right sidebar column (`<aside class="nr_issue_side">`) below the *Author Countries* box, styled as matching `.nr_box` cards (`.nr_issue_custom_blocks`) while executing the sidebar hook strictly once per request (skipping the duplicate bottom `.nr_sidebar_band` on published Issue pages, while Homepage, Article, Archive, and Custom Pages continue rendering `.nr_sidebar_band` normally).
+- **Article Landing Page (`nusantara.css`):**
+  - Set article abstract paragraphs (`.nr_article .abstract .value`) to left-and-right justified alignment (`text-align: justify`).
+- **Documentation (`docs/`):**
+  - Bundled the unified user guide group (`docs/README.md`, `PANDUAN-PENGATURAN.md`, `PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md`, `PANDUAN-WARNA-KUSTOM.md`, and `nusantara-warna-kustom.css`).
+
 ## 2.0.5.0 — 2026-12-23
 
 Inline article PDF viewer, streamlined article action box, proportional 2-column homepage showcase fallback, and scholarly SEO / indexer metadata enhancements.

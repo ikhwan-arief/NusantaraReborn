@@ -116,7 +116,7 @@ Theme mengambil data berikut langsung dari OJS. Lengkapi agar tampilan maksimal.
 | Pengaturan > Situs Web > Tampilan: **Logo** | Logo header, ditampilkan di samping nama jurnal | PNG/SVG latar transparan, tinggi minimal 160 px. Tanpa logo, nama jurnal tampil sebagai teks. |
 | Pengaturan > Situs Web > Tampilan: **Homepage Image** | Mengganti latar hero dan banner halaman dalam | Gambar landscape minimal 1600×900 px, area kanan tidak terlalu ramai. Isi *teks alternatif*. |
 | Pengaturan > Situs Web > Tampilan: **Favicon** | Ikon tab browser | Theme tidak memasang favicon sendiri. |
-| Pengaturan > Situs Web > Tampilan: **Sidebar** | Blok (Informasi, Bahasa, blok kustom) | Di beranda, artikel, dan arsip, blok tampil sebagai pita di bawah konten. |
+| Pengaturan > Situs Web > Tampilan: **Sidebar** | Blok (Informasi, Bahasa, blok kustom) | Pada halaman terbitan (*Issue*), blok tampil di kolom kanan tepat di bawah kotak *Author Countries*. Pada beranda, artikel, dan arsip, blok tampil sebagai pita 1–4 kolom dinamis di bawah konten sebelum footer. |
 | Pengaturan > Situs Web > Tampilan: **Footer halaman** | Kotak teks tambahan di footer | Untuk lisensi situs atau catatan singkat, bukan untuk menu (lihat bagian 1). |
 | Pengaturan > Situs Web > Pengaturan > **Pengumuman** | Bagian *Pengumuman* beranda (jumlah item mengikuti pengaturan) | Aktifkan dan tentukan jumlah pengumuman yang tampil di beranda. |
 | Pengaturan > Situs Web > Pengaturan > **Mesin pencari: Deskripsi** | Teks hero bawaan dan meta description | 1–2 kalimat, maksimal 160 karakter. |

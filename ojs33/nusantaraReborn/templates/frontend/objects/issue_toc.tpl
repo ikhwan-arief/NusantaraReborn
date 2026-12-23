@@ -178,6 +178,13 @@
 					</ul>
 				</section>
 			{/if}
+
+			{* BOX 4: Sidebar & Custom Blocks (placed below Author Countries on Issue page) *}
+			{if !empty($nrIssueSidebarCode) && $nrIssueSidebarCode|trim !== ''}
+				<div class="pkp_structure_sidebar nr_issue_custom_blocks" role="complementary" aria-label="{translate|escape key="common.navigation.sidebar"}">
+					{$nrIssueSidebarCode}
+				</div>
+			{/if}
 		</aside>
 	</div>
 </div>
