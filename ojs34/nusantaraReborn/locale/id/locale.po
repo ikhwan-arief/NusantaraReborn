@@ -308,7 +308,7 @@ msgid "plugins.themes.nusantaraReborn.option.fontSource.system"
 msgstr "Font sistem (tanpa permintaan eksternal)"
 
 msgid "plugins.themes.nusantaraReborn.option.guide.intro"
-msgstr "Setiap isian di bawah boleh dikosongkan: elemen yang kosong disembunyikan, tidak diganti teks contoh. Nama, logo, favicon, gambar beranda, deskripsi, ISSN, penerbit, dan kontak diambil dari pengaturan jurnal OJS. Penjelasan setiap isian dan cara mengisinya: <a href=\"https://github.com/ikhwan-arief/NusantaraReborn/blob/main/docs/PANDUAN-PENGATURAN.md\" target=\"_blank\" rel=\"noopener\">Panduan Pengaturan NusantaraReborn</a> (juga tersedia sebagai docs/PANDUAN-PENGATURAN.md di dalam paket)."
+msgstr "Setiap isian di bawah boleh dikosongkan: elemen yang kosong disembunyikan, tidak diganti teks contoh. Nama, logo, favicon, gambar beranda, deskripsi, ISSN, penerbit, dan kontak diambil dari pengaturan jurnal OJS. Penjelasan setiap isian dan cara mengisinya: <a href=\"https://github.com/ikhwan-arief/NusantaraReborn/blob/main/docs/PANDUAN-PENGATURAN.md\" target=\"_blank\" rel=\"noopener\">Panduan Pengaturan NusantaraReborn</a> serta <a href=\"https://github.com/ikhwan-arief/NusantaraReborn/blob/main/docs/PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md\" target=\"_blank\" rel=\"noopener\">Panduan Halaman Kebijakan &amp; Dewan Redaksi</a> (juga disertakan di folder docs/ di dalam paket)."
 
 msgid "plugins.themes.nusantaraReborn.option.guide.label"
 msgstr "Panduan NusantaraReborn"

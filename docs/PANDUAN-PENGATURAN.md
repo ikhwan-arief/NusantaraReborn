@@ -140,6 +140,8 @@ Theme mengubah daftar menjadi kartu (Editor-in-Chief/Managing Editor) atau tabel
 
 Baris terakhir yang berisi nama negara otomatis diberi bendera. Tanpa JavaScript, isi tetap tampil seperti aslinya.
 
+> **Panduan & Templat HTML Lengkap:** Lihat **[Panduan Penulisan Halaman Kebijakan dan Dewan Redaksi](PANDUAN-KONTEN-DAN-DEWAN-REDAKSI.md)** untuk daftar lengkap kata kunci pemicu ikon `<h2>`, aturan kotak sorotan (`<blockquote>`), struktur halaman kebijakan sesuai *Principles of Transparency & Best Practice* (COPE/DOAJ v5), serta templat HTML siap salin-tempel untuk halaman kebijakan dan Dewan Redaksi pada **OJS 3.3, OJS 3.4, dan OJS 3.5**.
+
 ### Format Custom Page kebijakan
 
 Gunakan **Heading 2** untuk setiap bagian (minimal dua). Theme membuat daftar *Di halaman ini*, menomori bagian, dan memberi ikon. Kutipan (*blockquote*) ditampilkan sebagai kotak catatan, dan daftar berpoin dengan 6 butir atau lebih dibagi menjadi dua kolom.
